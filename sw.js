@@ -1,4 +1,4 @@
-const CACHE='almashaan-v8';
+const CACHE='almashaan-v9';
 const SHELL=[
   './','./index.html','./admin.html','./style.css?v=8','./app.js?v=8','./admin.js?v=8','./fb.js?v=8','./manifest.json',
   './img/icon-192.png','./img/icon-512.png','./img/logo.png',

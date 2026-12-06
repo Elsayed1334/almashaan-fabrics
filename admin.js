@@ -84,7 +84,8 @@ function openForm(f){
   $('#fabricFormTitle').textContent=f?'تعديل قماش':'قماش جديد';
   $('#fName').value=f?f.name:'';$('#fCode').value=f?f.code||'':'';$('#fKind').value=f?f.kind||'سادة':'سادة';
   $('#fType').value=f?f.type:'';
-  $('#fPrice').value=f&&f.price?f.price:'';$('#fColors').value=f?f.colors:'';
+  $('#fPrice').value=f&&f.price?f.price:'';
+  colorRows(f?f.colors:'');
   $('#fStatus').value=f?f.status:'متاح';$('#fNote').value=f?f.note:'';
   $('#photoPreview').innerHTML=pendingPhoto?'<img src="'+pendingPhoto+'" style="max-width:140px;border-radius:10px">':'';
   $('#videoInfo').textContent=f&&f.video?'يوجد فيديو محفوظ — اختر ملفًا جديدًا لاستبداله':'';
@@ -107,6 +108,27 @@ function readB64(file){return new Promise((res,rej)=>{
   r.onload=()=>res(String(r.result).split(',')[1]||'');
   r.onerror=()=>rej(new Error('read'));r.readAsDataURL(file)})}
 
+function addColorRow(nm,hx){
+  const row=document.createElement('div');
+  row.style.cssText='display:flex;gap:8px;align-items:center;margin-top:6px';
+  row.innerHTML='<input type="color" class="cPick" value="'+(hx||'#000000')+'" style="width:44px;height:38px;padding:2px;border:1px solid #ddd;border-radius:8px;background:#fff;cursor:pointer">'+
+    '<input type="text" class="cName" placeholder="اسم اللون (اختياري)" value="'+(nm||'').replace(/"/g,'&quot;')+'" style="flex:1">'+
+    '<button type="button" class="cDel" style="background:none;border:none;font-size:1.1rem;cursor:pointer;color:#999">✕</button>';
+  row.querySelector('.cDel').onclick=()=>{row.remove()};
+  $('#colorsList').appendChild(row);
+}
+function colorRows(csv){
+  $('#colorsList').innerHTML='';
+  const items=(csv||'').split(',').map(c=>c.trim()).filter(Boolean);
+  if(!items.length){addColorRow('','#000000');return}
+  items.forEach(c=>{const p=c.split('|');addColorRow(p[1]?p[0]:(/^#/.test(p[0])?'':p[0]),p[1]||(/^#/.test(p[0])?p[0]:'#000000'))});
+}
+function collectColors(){
+  return [...document.querySelectorAll('#colorsList > div')].map(r=>{
+    const hx=r.querySelector('.cPick').value,nm=r.querySelector('.cName').value.trim();
+    return nm?nm+'|'+hx:hx;
+  }).join(',');
+}
 async function saveFabric(){
   const name=$('#fName').value.trim();
   if(name.length<2){toast('اكتب اسم القماش');return}
@@ -120,7 +142,7 @@ async function saveFabric(){
       videoId=await FBFB.uploadVideo(b64);
     }
     const data={name,code:$('#fCode').value.trim(),kind:$('#fKind').value,type:$('#fType').value.trim(),price:parseFloat($('#fPrice').value)||0,
-      colors:$('#fColors').value.trim(),status:$('#fStatus').value,note:$('#fNote').value.trim(),
+      colors:collectColors(),status:$('#fStatus').value,note:$('#fNote').value.trim(),
       photo:pendingPhoto,video:videoId,created:editing?editing.created:new Date().toISOString()};
     if(editing)await FBFB.updateFabric(editing.id,data);
     else await FBFB.addFabric(data);
@@ -203,6 +225,7 @@ document.querySelectorAll('[data-aview]').forEach(b=>b.addEventListener('click',
 $('#addFabricBtn').addEventListener('click',()=>openForm(null));
 $('#closeFabricForm').addEventListener('click',()=>$('#fabricFormModal').hidden=true);
 $('#saveFabricBtn').addEventListener('click',saveFabric);
+$('#addColorBtn').addEventListener('click',()=>addColorRow('','#000000'));
 $('#delFabricBtn').addEventListener('click',delFabric);
 $('#addEmpBtn').addEventListener('click',addEmp);
 $('#empList').addEventListener('click',async e=>{

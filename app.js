@@ -68,7 +68,7 @@ function renderFabrics(){
 /* ---------- تفاصيل القماش ---------- */
 async function openFabric(f){
   const d=$('#fabricDetail');
-  const colors=(f.colors||'').split(',').map(c=>c.trim()).filter(Boolean);
+  const colors=(f.colors||'').split(',').map(c=>c.trim()).filter(Boolean).map(c=>{const p=c.split('|');return{nm:p[0],hx:p[1]||(/^#/.test(p[0])?p[0]:'#888888')}});
   d.innerHTML=
     '<div class="fd-media">'+
     (f.photo?'<img src="'+f.photo+'" alt="'+esc(f.name)+'">':'')+
@@ -77,7 +77,7 @@ async function openFabric(f){
     '<div class="fd-name">'+esc(f.name)+'</div>'+
     '<div class="fd-type">'+(f.code?'كود: '+esc(f.code)+' — ':'')+esc(f.kind||'سادة')+' — '+esc(f.type||'')+(f.status?' — '+esc(f.status):'')+'</div>'+
     (f.price?'<div class="fd-price">'+f.price+' ر.س / متر</div>':'')+
-    (colors.length?'<div class="fd-colors">'+colors.map(c=>'<span class="color-dot" title="'+esc(c)+'" style="background:'+esc(c)+'"></span>').join('')+'</div>':'')+
+    (colors.length?'<div class="fd-colors">'+colors.map(c=>'<span class="color-dot" title="'+esc(c.nm)+'" style="background:'+esc(c.hx)+'"></span>').join('')+'</div>':'')+
     (f.note?'<div class="fd-note">'+esc(f.note)+'</div>':'')+
     (f.status==='متاح'?'<button class="big-btn primary" id="orderThis">احجز / اطلب تفصيل</button>':'<div class="muted" style="text-align:center;margin-top:10px">نفد حاليًا — تابعنا للتوفير من جديد</div>');
   $('#fabricModal').hidden=false;
