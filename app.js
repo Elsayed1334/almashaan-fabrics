@@ -8,7 +8,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;',
 const COLOR_HEX={'اسود':'#111111','ابيض':'#ffffff','احمر':'#c0392b','ازرق':'#2e5fa3','اخضر':'#27ae60','اصفر':'#f1c40f','وردي':'#e91e63','زهري':'#f8a5c2','بنفسجي':'#8e44ad','بيج':'#e8dcc4','بني':'#795548','رمادي':'#808080','ذهبي':'#d4af37','فضي':'#c0c0c0','برتقالي':'#e67e22','سماوي':'#5dade2','كحلي':'#1b2a4a','عنابي':'#800000','نبيتي':'#722f37'};
 function colorHex(nm){
   if(/^#/.test(nm))return nm;
-  const k=nm.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+  const k=nm.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
   for(const key in COLOR_HEX){const kk=key.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');if(kk===k)return COLOR_HEX[key]}
   return '#888888';
 }
