@@ -48,11 +48,11 @@ async function listFabrics(){
  if(!r.ok)throw new Error('list');
  const j=await r.json();return(j.documents||[]).map(fdec).sort((a,b)=>(b.created>a.created?1:-1))}
 async function addFabric(f){
- const r=await afetch(BASE+'/fb_fabrics?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fdoc(f))});
+ const r=await afetch(BASE+'/fb_fabrics?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fdoc(f)})});
  if(!r.ok)throw new Error('add');return fdec(await r.json())}
 async function updateFabric(id,f){
  const mask='updateMask.fieldPaths=name&updateMask.fieldPaths=type&updateMask.fieldPaths=price&updateMask.fieldPaths=colors&updateMask.fieldPaths=status&updateMask.fieldPaths=photo&updateMask.fieldPaths=video&updateMask.fieldPaths=note';
- const r=await afetch(BASE+'/fb_fabrics/'+id+'?key='+KEY+'&'+mask,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(fdoc(f))});
+ const r=await afetch(BASE+'/fb_fabrics/'+id+'?key='+KEY+'&'+mask,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fdoc(f)})});
  if(!r.ok)throw new Error('upd');return fdec(await r.json())}
 async function delFabric(id){
  const r=await afetch(BASE+'/fb_fabrics/'+id+'?key='+KEY,{method:'DELETE'});
@@ -84,7 +84,7 @@ async function fetchVideo(vid){
 function odoc(o){return{name:enc(o.name),phone:enc(o.phone),fabric:enc(o.fabric),fabricId:enc(o.fabricId||''),meters:{doubleValue:+o.meters||0},notes:enc(o.notes||''),date:enc(o.date||''),status:enc(o.status||'new'),track:enc(o.track),created:enc(o.created||new Date().toISOString())}}
 function odec(d){const f=d.fields||{};return{id:d.name.split('/').pop(),name:(f.name||{}).stringValue||'',phone:(f.phone||{}).stringValue||'',fabric:(f.fabric||{}).stringValue||'',fabricId:(f.fabricId||{}).stringValue||'',meters:+((f.meters||{}).doubleValue||(f.meters||{}).integerValue||0),notes:(f.notes||{}).stringValue||'',date:(f.date||{}).stringValue||'',status:(f.status||{}).stringValue||'new',track:(f.track||{}).stringValue||'',created:(f.created||{}).stringValue||''}}
 async function addOrder(o){
- const r=await fetch(BASE+'/fb_orders?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(odoc(o))});
+ const r=await fetch(BASE+'/fb_orders?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:odoc(o)})});
  if(!r.ok)throw new Error('order');return odec(await r.json())}
 async function listOrders(){
  const r=await afetch(BASE+'/fb_orders?key='+KEY+'&pageSize=1000');
