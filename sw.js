@@ -1,4 +1,4 @@
-const CACHE='almashaan-v3';
+const CACHE='almashaan-v4';
 const SHELL=[
   './','./index.html','./admin.html','./style.css?v=1','./app.js?v=1','./admin.js?v=3','./fb.js?v=3','./manifest.json',
   './img/icon-192.png','./img/icon-512.png','./img/logo.png',
@@ -14,5 +14,13 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const u=new URL(e.request.url);
   if(u.origin!==location.origin)return; // بيانات Firestore دائمًا من الشبكة
+  // صفحات HTML: الشبكة أولًا عشان التحديثات توصل فورًا، والكاش احتياطي أوفلاين
+  if(e.request.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname.endsWith('/')){
+    e.respondWith(fetch(e.request).then(r=>{
+      if(r.ok){const c=r.clone();caches.open(CACHE).then(ca=>ca.put(e.request,c)).catch(()=>{})}
+      return r;
+    }).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||caches.match('./index.html'))));
+    return;
+  }
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request)));
 });
