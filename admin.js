@@ -157,7 +157,8 @@ function renderOrders(){
     return '<div class="order-card">'+
       '<div class="order-head"><span class="order-fabric">'+esc(o.fabric)+'</span>'+
       '<span class="order-track">'+esc(o.track)+'</span></div>'+
-      '<div class="muted small">'+esc(o.kind||'سادة')+(o.seller?' — البائع: '+esc(o.seller):'')+'</div>'+
+      '<div class="muted small">'+esc(o.kind||'سادة')+' — '+esc(o.orderType||'حجز قماش')+(o.seller?' — البائع: '+esc(o.seller):'')+'</div>'+
+      (o.receipt?'<img class="order-receipt" loading="lazy" src="'+o.receipt+'" data-rcpt="'+o.id+'">':'')+
       '<div class="muted small">'+esc(o.name)+' — '+esc(o.phone)+'</div>'+
       '<div class="muted small">'+o.meters+' متر'+(o.date?' — استلام '+esc(o.date):'')+'</div>'+
       (o.notes?'<div class="order-notes">'+esc(o.notes)+'</div>':'')+
@@ -219,6 +220,10 @@ $('#fPhoto').addEventListener('change',async e=>{
 $('#fVideo').addEventListener('change',e=>{
   const f=e.target.files[0];pendingVideoFile=f||null;
   $('#videoInfo').textContent=f?('ملف جاهز للرفع: '+(f.size/1048576).toFixed(1)+'MB'):'';
+});
+$('#admOrderList').addEventListener('click',e=>{
+  const rid=e.target.dataset&&e.target.dataset.rcpt;
+  if(rid){const o=ORDERS.find(x=>x.id===rid);if(o&&o.receipt){const w=window.open('','_blank');w.document.write('<img src="'+o.receipt+'" style="max-width:100%">');}return}
 });
 $('#admOrderList').addEventListener('click',async e=>{
   const id=e.target.dataset&&e.target.dataset.adv,to=e.target.dataset&&e.target.dataset.to;

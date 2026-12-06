@@ -8,6 +8,17 @@ function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;',
 
 let FABRICS=[];
 let selType='الكل';
+let pendingReceipt='';
+function readReceiptImg(file){return new Promise((res,rej)=>{
+  const r=new FileReader();
+  r.onload=()=>{const img=new Image();
+    img.onload=()=>{const mx=700,sc=Math.min(1,mx/Math.max(img.width,img.height));
+      const cv=document.createElement('canvas');
+      cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      res(cv.toDataURL('image/jpeg',0.7))};
+    img.onerror=()=>rej(new Error('img'));img.src=r.result};
+  r.onerror=()=>rej(new Error('read'));r.readAsDataURL(file)})}
 const videoCache={}; // videoId -> objectURL
 
 async function boot(){
@@ -92,6 +103,8 @@ async function openFabric(f){
 let currentFabric=null;
 function openOrder(f){
   currentFabric=f;
+  pendingReceipt='';$('#receiptPreview').innerHTML='';$('#oReceipt').value='';
+  $('#oType').value='حجز قماش';$('#tailorNote').hidden=true;
   $('#orderFabricName').textContent='القماش: '+f.name+(f.price?' — '+f.price+' ر.س/متر':'');
   const me=load('fb_me',{});
   $('#oName').value=me.name||'';$('#oPhone').value=me.phone||'';
@@ -104,13 +117,20 @@ async function sendOrder(){
   if(name.length<2){toast('اكتب اسمك');return}
   if(phone.replace(/\D/g,'').length<9){toast('اكتب رقم جوال صحيح');return}
   if(meters<=0){toast('حدد عدد الأمتار');return}
+  if(!date){toast('حدد يوم الاستلام');return}
   const btn=$('#sendOrder');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>جاري الإرسال...';
   try{
     const track=('AM'+Date.now().toString(36).toUpperCase().slice(-6));
-    await FBFB.addOrder({name,phone:FBFB.normPhone(phone),fabric:currentFabric.name,fabricId:currentFabric.id,kind:currentFabric.kind||'سادة',meters,notes,date,track});
+    const orderType=$('#oType').value;
+    await FBFB.addOrder({name,phone:FBFB.normPhone(phone),fabric:currentFabric.name,fabricId:currentFabric.id,kind:currentFabric.kind||'سادة',orderType,receipt:pendingReceipt,meters,notes,date,track});
     save('fb_me',{name,phone});
     $('#orderModal').hidden=true;
     $('#trackNum').textContent=track;
+    const waMsg=['طلب جديد من تطبيق المشعان للأقمشة','رقم التتبع: '+track,'الاسم: '+name,'الجوال: '+FBFB.normPhone(phone),'القماش: '+currentFabric.name,'النوع: '+(currentFabric.kind||'سادة'),'الطلب: '+orderType,'الأمتار: '+meters,'يوم الاستلام: '+date]
+      .concat(orderType==='تفصيل'?['ملحوظة: هحضر للمحل لأخذ المقاسات وتفاصيل الموديل']:[])
+      .concat(notes?['ملاحظات: '+notes]:[])
+      .concat(pendingReceipt?['✅ صورة التحويل مرفقة مع الطلب']:[]).join('\n');
+    $('#waSend').href='https://wa.me/966539826606?text='+encodeURIComponent(waMsg);
     $('#doneModal').hidden=false;
     $('#oNotes').value='';$('#oMeters').value='';$('#oDate').value='';
   }catch(e){
@@ -137,7 +157,7 @@ async function trackOrders(){
         return '<div class="order-card">'+
           '<div class="order-head"><span class="order-fabric">'+esc(o.fabric)+'</span>'+
           '<span class="order-track">'+esc(o.track)+'</span></div>'+
-          '<div class="muted small">'+o.meters+' متر'+(o.date?' — استلام '+esc(o.date):'')+'</div>'+
+          '<div class="muted small">'+esc(o.orderType||'حجز قماش')+' — '+o.meters+' متر'+(o.date?' — استلام '+esc(o.date):'')+(o.receipt?' — ✅ إيصال مرفق':'')+'</div>'+
           '<div class="order-status"><span class="status-pill '+st[1]+'">'+st[0]+'</span></div>'+
           (o.notes?'<div class="order-notes">'+esc(o.notes)+'</div>':'')+
           '</div>';
@@ -166,6 +186,13 @@ $('#searchBox').addEventListener('input',renderFabrics);
 $('#closeFabric').addEventListener('click',()=>$('#fabricModal').hidden=true);
 $('#closeOrder').addEventListener('click',()=>$('#orderModal').hidden=true);
 $('#sendOrder').addEventListener('click',sendOrder);
+$('#oType').addEventListener('change',e=>{$('#tailorNote').hidden=e.target.value!=='تفصيل'});
+$('#oReceipt').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{pendingReceipt=await readReceiptImg(f);
+    $('#receiptPreview').innerHTML='<img src="'+pendingReceipt+'" style="max-width:120px;border-radius:10px">';}
+  catch(err){toast('تعذر قراءة الصورة')}
+});
 $('#trackBtn').addEventListener('click',trackOrders);
 $('#doneOk').addEventListener('click',()=>{$('#doneModal').hidden=true;show('track')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
