@@ -27,6 +27,8 @@ async function afetch(url,opt){
  opt=opt||{};opt.headers=Object.assign({},opt.headers,{Authorization:'Bearer '+t});
  return fetch(url,opt)}
 function normPhone(p){let d=String(p).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='966'+d.slice(1);return d}
+function staffEmail(u){u=String(u).toLowerCase();return u.includes('@')?u:u+'@staff.beautycenter.app'}
+async function staffSignIn(username,password){return await signIn(staffEmail(username),password)}
 function custEmail(phone){return 'c'+normPhone(phone)+'@cust.almashaan.app'}
 function custPass(pin){return 'fb'+String(pin)+'!x'}
 async function custSignIn(phone,pin){
@@ -99,5 +101,5 @@ async function setOrderStatus(id,st){
  const r=await afetch(BASE+'/fb_orders/'+id+'?key='+KEY+'&updateMask.fieldPaths=status',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{status:enc(st)}})});
  if(!r.ok)throw new Error('ost')}
 
-return{signIn,signUp,custSignIn,myRole,sess,saveSess,normPhone,listFabrics,addFabric,updateFabric,delFabric,uploadVideo,fetchVideo,addOrder,listOrders,myOrders,setOrderStatus,rid};
+return{signIn,signUp,staffSignIn,custSignIn,myRole,sess,saveSess,normPhone,listFabrics,addFabric,updateFabric,delFabric,uploadVideo,fetchVideo,addOrder,listOrders,myOrders,setOrderStatus,rid};
 })();

@@ -10,7 +10,7 @@ let FABRICS=[],ORDERS=[],editing=null,pendingPhoto='',pendingVideoFile=null,keep
 async function login(){
   const btn=$('#loginBtn');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>لحظة...';
   try{
-    await FBFB.signIn($('#admEmail').value.trim(),$('#admPass').value);
+    await FBFB.staffSignIn($('#admUser').value.trim(),$('#admPass').value);
     const role=await FBFB.myRole();
     if(role!=='admin'){toast('هذا الحساب ليس حساب مدير');FBFB.saveSess(null);}
     else{enterPanel();}
