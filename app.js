@@ -5,7 +5,7 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==nul
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2000)}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-const COLOR_HEX={'اسود':'#111111','ابيض':'#ffffff','احمر':'#c0392b','ازرق':'#2e5fa3','اخضر':'#27ae60','اصفر':'#f1c40f','وردي':'#e91e63','زهري':'#f8a5c2','بنفسجي':'#8e44ad','بيج':'#e8dcc4','بني':'#795548','رمادي':'#808080','ذهبي':'#d4af37','فضي':'#c0c0c0','برتقالي':'#e67e22','سماوي':'#5dade2','كحلي':'#1b2a4a','عنابي':'#800000','نبيتي':'#722f37'};
+const COLOR_HEX={'اسود':'#111111','بلاك':'#111111','ابيض':'#ffffff','هوايت':'#ffffff','وايت':'#ffffff','احمر':'#c0392b','ريد':'#c0392b','ازرق':'#2e5fa3','بلو':'#2e5fa3','اخضر':'#27ae60','جرين':'#27ae60','اصفر':'#f1c40f','يلو':'#f1c40f','وردي':'#e91e63','بينك':'#e91e63','زهري':'#f8a5c2','بنفسجي':'#8e44ad','موف':'#8e44ad','بيج':'#e8dcc4','سكري':'#e8dcc4','بني':'#795548','براون':'#795548','رمادي':'#808080','جري':'#808080','جراي':'#808080','ذهبي':'#d4af37','جولد':'#d4af37','فضي':'#c0c0c0','برتقالي':'#e67e22','اورنج':'#e67e22','اورانج':'#e67e22','سماوي':'#5dade2','كحلي':'#1b2a4a','نيلي':'#2c3e50','عنابي':'#800000','نبيتي':'#722f37','زيتي':'#556b2f','كاكي':'#8a865d','بترولي':'#0e6e6e','تركواز':'#40e0d0','فوشيا':'#ff00ff','خردلي':'#b8860b','عسلي':'#c98a2c','كشمير':'#d2b48c','برونزي':'#a97142','نحاسي':'#b87333','مرجاني':'#ff7f50','خوخي':'#ffdab9','ليموني':'#d9e021','نعناعي':'#98ff98','لافندر':'#b57edc','لبني':'#f4e4c1'};
 function colorHex(nm){
   if(/^#/.test(nm))return nm;
   const k=nm.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
@@ -63,7 +63,7 @@ function renderFabrics(){
       '<div class="fc-body">'+
       '<div class="fc-name">'+esc(f.name)+'</div>'+
       '<div class="fc-meta">'+(f.code?esc(f.code)+' — ':'')+esc(f.kind||'سادة')+' — '+esc(f.type||'')+'</div>'+
-      (f.price?'<div class="fc-price">'+f.price+' <small>ر.س / متر</small></div>':'')+
+      (f.price?'<div class="fc-price">'+f.price+' <small>ر.س / '+esc(f.unit||'متر')+'</small></div>':'')+
       '<span class="badge '+(f.status==='متاح'?'ok':'out')+'">'+esc(f.status)+'</span>'+
       (f.video?'<span class="badge hasvid">▶ فيديو</span>':'')+
       '</div>';
@@ -83,7 +83,7 @@ async function openFabric(f){
     '</div>'+
     '<div class="fd-name">'+esc(f.name)+'</div>'+
     '<div class="fd-type">'+(f.code?'كود: '+esc(f.code)+' — ':'')+esc(f.kind||'سادة')+' — '+esc(f.type||'')+(f.status?' — '+esc(f.status):'')+'</div>'+
-    (f.price?'<div class="fd-price">'+f.price+' ر.س / متر</div>':'')+
+    (f.price?'<div class="fd-price">'+f.price+' ر.س / '+esc(f.unit||'متر')+'</div>':'')+
     (colors.length?'<div class="fd-colors">'+colors.map(c=>'<span class="color-dot" title="'+esc(c.nm)+'" style="background:'+esc(c.hx)+'"></span>').join('')+'</div>':'')+
     (f.note?'<div class="fd-note">'+esc(f.note)+'</div>':'')+
     (f.status==='متاح'?'<button class="big-btn primary" id="orderThis">احجز / اطلب تفصيل</button>':'<div class="muted" style="text-align:center;margin-top:10px">نفد حاليًا — تابعنا للتوفير من جديد</div>');
@@ -112,7 +112,11 @@ function openOrder(f){
   currentFabric=f;
   pendingReceipt='';$('#receiptPreview').innerHTML='';$('#oReceipt').value='';
   $('#oType').value='حجز قماش';$('#tailorNote').hidden=true;
-  $('#orderFabricName').textContent='القماش: '+f.name+(f.price?' — '+f.price+' ر.س/متر':'');
+  $('#orderFabricName').textContent='القماش: '+f.name+(f.price?' — '+f.price+' ر.س/'+(f.unit||'متر'):'');
+  const isPiece=(f.unit||'متر')==='قطعة';
+  $('#oQtyLbl').textContent=isPiece?'عدد القطع':'عدد الأمتار';
+  $('#oMeters').placeholder=isPiece?'مثال: 1':'مثال: 3';
+  $('#oMeters').step=isPiece?'1':'0.5';
   const me=load('fb_me',{});
   $('#oName').value=me.name||'';$('#oPhone').value=me.phone||'';
   $('#orderModal').hidden=false;
@@ -123,18 +127,18 @@ async function sendOrder(){
   const notes=$('#oNotes').value.trim(), date=$('#oDate').value||'';
   if(name.length<2){toast('اكتب اسمك');return}
   if(phone.replace(/\D/g,'').length<9){toast('اكتب رقم جوال صحيح');return}
-  if(meters<=0){toast('حدد عدد الأمتار');return}
+  if(meters<=0){toast((currentFabric.unit||'متر')==='قطعة'?'حدد عدد القطع':'حدد عدد الأمتار');return}
   if(!date){toast('حدد يوم الاستلام');return}
   const btn=$('#sendOrder');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>جاري الإرسال...';
   try{
     const track=('AM'+Date.now().toString(36).toUpperCase().slice(-6));
     const orderType=$('#oType').value;
-    await FBFB.addOrder({name,phone:FBFB.normPhone(phone),fabric:currentFabric.name,fabricId:currentFabric.id,kind:currentFabric.kind||'سادة',orderType,receipt:pendingReceipt,meters,notes,date,track});
+    await FBFB.addOrder({name,phone:FBFB.normPhone(phone),fabric:currentFabric.name,fabricId:currentFabric.id,kind:currentFabric.kind||'سادة',orderType,receipt:pendingReceipt,meters,unit:currentFabric.unit||'متر',notes,date,track});
     save('fb_me',{name,phone});
     $('#orderModal').hidden=true;
     $('#trackNum').textContent=track;
-    const waMsg=['طلب جديد من تطبيق المشعان للأقمشة','رقم التتبع: '+track,'الاسم: '+name,'الجوال: '+FBFB.normPhone(phone),'القماش: '+currentFabric.name,'النوع: '+(currentFabric.kind||'سادة'),'الطلب: '+orderType,'الأمتار: '+meters,'يوم الاستلام: '+date]
-      .concat(orderType==='تفصيل'?['ملحوظة: هحضر للمحل لأخذ المقاسات وتفاصيل الموديل']:[])
+    const waMsg=['طلب جديد من تطبيق المشعان للأقمشة','رقم التتبع: '+track,'الاسم: '+name,'الجوال: '+FBFB.normPhone(phone),'القماش: '+currentFabric.name,'النوع: '+(currentFabric.kind||'سادة'),'الطلب: '+orderType,'الكمية: '+meters+' '+(currentFabric.unit||'متر'),'يوم الاستلام: '+date]
+      .concat(orderType==='تفصيل'?['ملحوظة: هحضر للمحل لأخذ المقاسات وتفاصيل الموديل، ويتم التوجه للمصمم الموجود بالصالة بعد أخذ القماش — والمبلغ المحول يشمل فقط قيمة القماش']:[])
       .concat(notes?['ملاحظات: '+notes]:[])
       .concat(pendingReceipt?['✅ صورة التحويل مرفقة مع الطلب']:[]).join('\n');
     $('#waSend').href='https://wa.me/966539826606?text='+encodeURIComponent(waMsg);

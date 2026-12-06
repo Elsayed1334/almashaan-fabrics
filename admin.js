@@ -84,7 +84,7 @@ function openForm(f){
   $('#fabricFormTitle').textContent=f?'تعديل قماش':'قماش جديد';
   $('#fName').value=f?f.name:'';$('#fCode').value=f?f.code||'':'';$('#fKind').value=f?f.kind||'سادة':'سادة';
   $('#fType').value=f?f.type:'';
-  $('#fPrice').value=f&&f.price?f.price:'';
+  $('#fPrice').value=f&&f.price?f.price:'';$('#fUnit').value=(f&&f.unit)||'متر';
   colorRows(f?f.colors:'');
   $('#fStatus').value=f?f.status:'متاح';$('#fNote').value=f?f.note:'';
   $('#photoPreview').innerHTML=pendingPhoto?'<img src="'+pendingPhoto+'" style="max-width:140px;border-radius:10px">':'';
@@ -115,9 +115,16 @@ function addColorRow(nm,hx){
     '<input type="text" class="cName" placeholder="اسم اللون (اختياري)" value="'+(nm||'').replace(/"/g,'&quot;')+'" style="flex:1">'+
     '<button type="button" class="cDel" style="background:none;border:none;font-size:1.1rem;cursor:pointer;color:#999">✕</button>';
   row.querySelector('.cDel').onclick=()=>{row.remove()};
+  const pick=row.querySelector('.cPick'), nameInp=row.querySelector('.cName');
+  nameInp.addEventListener('input',()=>{
+    const nm=nameInp.value.trim();
+    if(!nm)return;
+    const g=guessHex(nm);
+    if(g!=='#000000'||/^#/.test(nm)) pick.value=g;
+  });
   $('#colorsList').appendChild(row);
 }
-const COLOR_HEX={'اسود':'#111111','ابيض':'#ffffff','احمر':'#c0392b','ازرق':'#2e5fa3','اخضر':'#27ae60','اصفر':'#f1c40f','وردي':'#e91e63','زهري':'#f8a5c2','بنفسجي':'#8e44ad','بيج':'#e8dcc4','بني':'#795548','رمادي':'#808080','ذهبي':'#d4af37','فضي':'#c0c0c0','برتقالي':'#e67e22','سماوي':'#5dade2','كحلي':'#1b2a4a','عنابي':'#800000','نبيتي':'#722f37'};
+const COLOR_HEX={'اسود':'#111111','بلاك':'#111111','ابيض':'#ffffff','هوايت':'#ffffff','وايت':'#ffffff','احمر':'#c0392b','ريد':'#c0392b','ازرق':'#2e5fa3','بلو':'#2e5fa3','اخضر':'#27ae60','جرين':'#27ae60','اصفر':'#f1c40f','يلو':'#f1c40f','وردي':'#e91e63','بينك':'#e91e63','زهري':'#f8a5c2','بنفسجي':'#8e44ad','موف':'#8e44ad','بيج':'#e8dcc4','سكري':'#e8dcc4','بني':'#795548','براون':'#795548','رمادي':'#808080','جري':'#808080','جراي':'#808080','ذهبي':'#d4af37','جولد':'#d4af37','فضي':'#c0c0c0','برتقالي':'#e67e22','اورنج':'#e67e22','اورانج':'#e67e22','سماوي':'#5dade2','كحلي':'#1b2a4a','نيلي':'#2c3e50','عنابي':'#800000','نبيتي':'#722f37','زيتي':'#556b2f','كاكي':'#8a865d','بترولي':'#0e6e6e','تركواز':'#40e0d0','فوشيا':'#ff00ff','خردلي':'#b8860b','عسلي':'#c98a2c','كشمير':'#d2b48c','برونزي':'#a97142','نحاسي':'#b87333','مرجاني':'#ff7f50','خوخي':'#ffdab9','ليموني':'#d9e021','نعناعي':'#98ff98','لافندر':'#b57edc','لبني':'#f4e4c1'};
 function guessHex(nm){
   if(/^#/.test(nm))return nm;
   const k=nm.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
@@ -149,7 +156,7 @@ async function saveFabric(){
       videoId=await FBFB.uploadVideo(b64);
     }
     const data={name,code:$('#fCode').value.trim(),kind:$('#fKind').value,type:$('#fType').value.trim(),price:parseFloat($('#fPrice').value)||0,
-      colors:collectColors(),status:$('#fStatus').value,note:$('#fNote').value.trim(),
+      colors:collectColors(),unit:$('#fUnit').value,status:$('#fStatus').value,note:$('#fNote').value.trim(),
       photo:pendingPhoto,video:videoId,created:editing?editing.created:new Date().toISOString()};
     if(editing)await FBFB.updateFabric(editing.id,data);
     else await FBFB.addFabric(data);

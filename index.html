@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -41,6 +41,11 @@
         <button class="mini-btn" id="goTrack">تتبع طلبك</button>
         <a class="mini-btn" href="admin.html">دخول المدير</a>
       </div>
+    </div>
+    <div class="social-row">
+      <a class="soc-btn" href="https://www.tiktok.com/@centeralmshan0" target="_blank" rel="noopener">🎵 تيك توك</a>
+      <a class="soc-btn" href="https://snapchat.com/t/QlDN5zgK" target="_blank" rel="noopener">👻 سناب شات</a>
+      <a class="soc-btn" href="tel:+966505156606">📞 للاستفسار: 0505156606</a>
     </div>
     <footer class="foot">المشعان للأقمشة © ٢٠٢٦</footer>
   </section>
@@ -86,8 +91,8 @@
     <label class="field"><span>نوع الطلب</span>
       <select id="oType"><option>حجز قماش</option><option>تفصيل</option></select>
     </label>
-    <div id="tailorNote" class="visit-note" hidden>✂️ طلب التفصيل يتطلب حضورك للمحل لأخذ المقاسات وتفاصيل الموديل — وده لضمان دقة الموديل.</div>
-    <label class="field"><span>عدد الأمتار</span><input type="number" id="oMeters" min="0" step="0.5" placeholder="مثال: 3"></label>
+    <div id="tailorNote" class="visit-note" hidden>✂️ طلب التفصيل يتطلب حضورك للمحل لأخذ المقاسات وتفاصيل الموديل — وده لضمان دقة الموديل.<br>يتم التوجه للمصمم الموجود بالصالة بعد أخذ القماش، وهذا المبلغ يشمل فقط قيمة القماش.</div>
+    <label class="field"><span id="oQtyLbl">عدد الأمتار</span><input type="number" id="oMeters" min="0" step="0.5" placeholder="مثال: 3"></label>
     <label class="field"><span>يوم الاستلام</span><input type="date" id="oDate"></label>
     <div class="pay-box">
       <div class="pay-title">💳 الدفع تحويل بنكي</div>
@@ -115,7 +120,7 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="fb.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="fb.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

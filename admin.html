@@ -6,7 +6,7 @@
 <title>لوحة المحل — المشعان للأقمشة</title>
 <meta name="theme-color" content="#111111">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -78,7 +78,10 @@
         <select id="fKind"><option>سادة</option><option>مطرز</option></select>
       </label>
       <label class="field"><span>النوع</span><input type="text" id="fType" placeholder="مثال: حرير، قطن، كريب..."></label>
-      <label class="field"><span>سعر المتر (ر.س)</span><input type="number" id="fPrice" min="0" step="0.5"></label>
+      <label class="field"><span>السعر (ر.س)</span><input type="number" id="fPrice" min="0" step="0.5"></label>
+      <label class="field"><span>البيع بالوحدة</span>
+        <select id="fUnit"><option>متر</option><option>قطعة</option></select>
+      </label>
       <div class="field"><span>الألوان</span>
         <div id="colorsList"></div>
         <button type="button" class="mini-btn" id="addColorBtn" style="margin-top:6px">＋ إضافة لون</button>
@@ -102,7 +105,7 @@
 </section>
 
 <div id="toast" class="toast" hidden></div>
-<script src="fb.js?v=9"></script>
-<script src="admin.js?v=9"></script>
+<script src="fb.js?v=10"></script>
+<script src="admin.js?v=10"></script>
 </body>
 </html>
