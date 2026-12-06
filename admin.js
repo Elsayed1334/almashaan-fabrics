@@ -117,11 +117,18 @@ function addColorRow(nm,hx){
   row.querySelector('.cDel').onclick=()=>{row.remove()};
   $('#colorsList').appendChild(row);
 }
+const COLOR_HEX={'اسود':'#111111','ابيض':'#ffffff','احمر':'#c0392b','ازرق':'#2e5fa3','اخضر':'#27ae60','اصفر':'#f1c40f','وردي':'#e91e63','زهري':'#f8a5c2','بنفسجي':'#8e44ad','بيج':'#e8dcc4','بني':'#795548','رمادي':'#808080','ذهبي':'#d4af37','فضي':'#c0c0c0','برتقالي':'#e67e22','سماوي':'#5dade2','كحلي':'#1b2a4a','عنابي':'#800000','نبيتي':'#722f37'};
+function guessHex(nm){
+  if(/^#/.test(nm))return nm;
+  const k=nm.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+  for(const key in COLOR_HEX){const kk=key.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');if(kk===k)return COLOR_HEX[key]}
+  return '#000000';
+}
 function colorRows(csv){
   $('#colorsList').innerHTML='';
-  const items=(csv||'').split(',').map(c=>c.trim()).filter(Boolean);
+  const items=(csv||'').split(/[,،\/]/).map(c=>c.trim()).filter(Boolean);
   if(!items.length){addColorRow('','#000000');return}
-  items.forEach(c=>{const p=c.split('|');addColorRow(p[1]?p[0]:(/^#/.test(p[0])?'':p[0]),p[1]||(/^#/.test(p[0])?p[0]:'#000000'))});
+  items.forEach(c=>{const p=c.split('|');addColorRow(p[1]?p[0]:(/^#/.test(p[0])?'':p[0]),p[1]||guessHex(p[0]))});
 }
 function collectColors(){
   return [...document.querySelectorAll('#colorsList > div')].map(r=>{

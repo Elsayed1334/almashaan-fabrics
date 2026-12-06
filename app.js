@@ -5,6 +5,13 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==nul
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2000)}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+const COLOR_HEX={'اسود':'#111111','ابيض':'#ffffff','احمر':'#c0392b','ازرق':'#2e5fa3','اخضر':'#27ae60','اصفر':'#f1c40f','وردي':'#e91e63','زهري':'#f8a5c2','بنفسجي':'#8e44ad','بيج':'#e8dcc4','بني':'#795548','رمادي':'#808080','ذهبي':'#d4af37','فضي':'#c0c0c0','برتقالي':'#e67e22','سماوي':'#5dade2','كحلي':'#1b2a4a','عنابي':'#800000','نبيتي':'#722f37'};
+function colorHex(nm){
+  if(/^#/.test(nm))return nm;
+  const k=nm.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+  for(const key in COLOR_HEX){const kk=key.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');if(kk===k)return COLOR_HEX[key]}
+  return '#888888';
+}
 
 let FABRICS=[];
 let selType='الكل';
@@ -68,7 +75,7 @@ function renderFabrics(){
 /* ---------- تفاصيل القماش ---------- */
 async function openFabric(f){
   const d=$('#fabricDetail');
-  const colors=(f.colors||'').split(',').map(c=>c.trim()).filter(Boolean).map(c=>{const p=c.split('|');return{nm:p[0],hx:p[1]||(/^#/.test(p[0])?p[0]:'#888888')}});
+  const colors=(f.colors||'').split(/[,،\/]/).map(c=>c.trim()).filter(Boolean).map(c=>{const p=c.split('|');const nm=p[0];return{nm,hx:p[1]||colorHex(nm)}});
   d.innerHTML=
     '<div class="fd-media">'+
     (f.photo?'<img src="'+f.photo+'" alt="'+esc(f.name)+'">':'')+
