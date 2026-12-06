@@ -139,3 +139,4 @@ body{
 .mini-btn{display:inline-block;padding:9px 18px;text-decoration:none;background:#f4f4ec;color:#111;border-radius:12px;font-weight:700;border:1px solid #ddd;font-family:inherit;font-size:1rem;cursor:pointer}
 .big-btn.xl{font-size:21px;padding:18px}
 .foot{text-align:center;color:#888;font-size:.9rem;margin:22px 0 30px}
+#topbar[hidden],#tabbar[hidden],#hero[hidden]{display:none}
