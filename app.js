@@ -1,0 +1,165 @@
+/* المشعان للأقمشة — واجهة العميل */
+'use strict';
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2000)}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+
+let FABRICS=[];
+let selType='الكل';
+const videoCache={}; // videoId -> objectURL
+
+async function boot(){
+  try{
+    FABRICS=await FBFB.listFabrics();
+    save('fb_fabrics_cache',FABRICS);
+  }catch(e){
+    FABRICS=load('fb_fabrics_cache',[]);
+    if(FABRICS.length)toast('وضع عدم الاتصال — بيانات محفوظة');
+  }
+  renderTypes();renderFabrics();
+}
+
+/* ---------- الكتالوج ---------- */
+function renderTypes(){
+  const types=['الكل',...new Set(FABRICS.map(f=>f.type).filter(Boolean))];
+  const w=$('#typeChips');w.innerHTML='';
+  types.forEach(t=>{
+    const b=document.createElement('button');b.className='chip'+(t===selType?' sel':'');b.textContent=t;
+    b.onclick=()=>{selType=t;renderTypes();renderFabrics()};
+    w.append(b);
+  });
+}
+function renderFabrics(){
+  const q=($('#searchBox').value||'').trim();
+  const w=$('#fabricList');w.innerHTML='';
+  const list=FABRICS.filter(f=>
+    (selType==='الكل'||f.type===selType)&&
+    (!q||f.name.includes(q)||(f.type||'').includes(q)));
+  if(!list.length){w.innerHTML='<div class="empty" style="grid-column:1/-1">لا توجد أقمشة مطابقة</div>';return}
+  list.forEach(f=>{
+    const d=document.createElement('div');d.className='fabric-card';
+    d.innerHTML=
+      (f.photo?'<img loading="lazy" src="'+f.photo+'" alt="'+esc(f.name)+'">':'<div class="noimg">🧵</div>')+
+      '<div class="fc-body">'+
+      '<div class="fc-name">'+esc(f.name)+'</div>'+
+      '<div class="fc-meta">'+esc(f.type||'')+'</div>'+
+      (f.price?'<div class="fc-price">'+f.price+' <small>ر.س / متر</small></div>':'')+
+      '<span class="badge '+(f.status==='متاح'?'ok':'out')+'">'+esc(f.status)+'</span>'+
+      (f.video?'<span class="badge hasvid">▶ فيديو</span>':'')+
+      '</div>';
+    d.onclick=()=>openFabric(f);
+    w.append(d);
+  });
+}
+
+/* ---------- تفاصيل القماش ---------- */
+async function openFabric(f){
+  const d=$('#fabricDetail');
+  const colors=(f.colors||'').split(',').map(c=>c.trim()).filter(Boolean);
+  d.innerHTML=
+    '<div class="fd-media">'+
+    (f.photo?'<img src="'+f.photo+'" alt="'+esc(f.name)+'">':'')+
+    (f.video?'<div id="vidWrap" style="margin-top:10px"><button class="big-btn ghost" id="loadVid">▶ تحميل الفيديو</button></div>':'')+
+    '</div>'+
+    '<div class="fd-name">'+esc(f.name)+'</div>'+
+    '<div class="fd-type">'+esc(f.type||'')+(f.status?' — '+esc(f.status):'')+'</div>'+
+    (f.price?'<div class="fd-price">'+f.price+' ر.س / متر</div>':'')+
+    (colors.length?'<div class="fd-colors">'+colors.map(c=>'<span class="color-dot" title="'+esc(c)+'" style="background:'+esc(c)+'"></span>').join('')+'</div>':'')+
+    (f.note?'<div class="fd-note">'+esc(f.note)+'</div>':'')+
+    (f.status==='متاح'?'<button class="big-btn primary" id="orderThis">احجز / اطلب تفصيل</button>':'<div class="muted" style="text-align:center;margin-top:10px">نفد حاليًا — تابعنا للتوفير من جديد</div>');
+  $('#fabricModal').hidden=false;
+  const ob=$('#orderThis');
+  if(ob)ob.onclick=()=>{ $('#fabricModal').hidden=true; openOrder(f); };
+  const lv=$('#loadVid');
+  if(lv)lv.onclick=async()=>{
+    lv.innerHTML='<span class="spinner"></span>جاري تحميل الفيديو...';
+    try{
+      let url=videoCache[f.video];
+      if(!url){
+        const b64=await FBFB.fetchVideo(f.video);
+        const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+        url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+        videoCache[f.video]=url;
+      }
+      $('#vidWrap').innerHTML='<video controls playsinline preload="metadata" src="'+url+'"></video>';
+    }catch(e){lv.textContent='تعذر تحميل الفيديو — جرب لاحقًا'}
+  };
+}
+
+/* ---------- الطلب ---------- */
+let currentFabric=null;
+function openOrder(f){
+  currentFabric=f;
+  $('#orderFabricName').textContent='القماش: '+f.name+(f.price?' — '+f.price+' ر.س/متر':'');
+  const me=load('fb_me',{});
+  $('#oName').value=me.name||'';$('#oPhone').value=me.phone||'';
+  $('#orderModal').hidden=false;
+}
+async function sendOrder(){
+  const name=$('#oName').value.trim(), phone=$('#oPhone').value.trim();
+  const meters=parseFloat($('#oMeters').value)||0;
+  const notes=$('#oNotes').value.trim(), date=$('#oDate').value||'';
+  if(name.length<2){toast('اكتب اسمك');return}
+  if(phone.replace(/\D/g,'').length<9){toast('اكتب رقم جوال صحيح');return}
+  if(meters<=0){toast('حدد عدد الأمتار');return}
+  const btn=$('#sendOrder');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>جاري الإرسال...';
+  try{
+    const track=('AM'+Date.now().toString(36).toUpperCase().slice(-6));
+    await FBFB.addOrder({name,phone:FBFB.normPhone(phone),fabric:currentFabric.name,fabricId:currentFabric.id,meters,notes,date,track});
+    save('fb_me',{name,phone});
+    $('#orderModal').hidden=true;
+    $('#trackNum').textContent=track;
+    $('#doneModal').hidden=false;
+    $('#oNotes').value='';$('#oMeters').value='';$('#oDate').value='';
+  }catch(e){
+    toast('تعذر إرسال الطلب — تأكد من الاتصال وجرب تاني');
+  }
+  btn.disabled=false;btn.textContent='إرسال الطلب';
+}
+
+/* ---------- تتبع الطلبات ---------- */
+const ST={new:['جديد','st-new'],sewing:['قيد التفصيل','st-sewing'],ready:['جاهز للاستلام','st-ready'],done:['اتسلّم','st-done']};
+async function trackOrders(){
+  const phone=$('#trackPhone').value.trim(), pin=$('#trackPin').value.trim();
+  if(phone.replace(/\D/g,'').length<9){toast('اكتب رقم جوال صحيح');return}
+  if(pin.length<4){toast('اكتب PIN من 4 أرقام على الأقل');return}
+  const btn=$('#trackBtn');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>لحظة...';
+  try{
+    await FBFB.custSignIn(phone,pin);
+    const orders=await FBFB.myOrders(phone);
+    const w=$('#myOrders');
+    if(!orders.length){w.innerHTML='<div class="empty">لا توجد طلبات على هذا الرقم</div>'}
+    else{
+      w.innerHTML=orders.map(o=>{
+        const st=ST[o.status]||ST.new;
+        return '<div class="order-card">'+
+          '<div class="order-head"><span class="order-fabric">'+esc(o.fabric)+'</span>'+
+          '<span class="order-track">'+esc(o.track)+'</span></div>'+
+          '<div class="muted small">'+o.meters+' متر'+(o.date?' — استلام '+esc(o.date):'')+'</div>'+
+          '<div class="order-status"><span class="status-pill '+st[1]+'">'+st[0]+'</span></div>'+
+          (o.notes?'<div class="order-notes">'+esc(o.notes)+'</div>':'')+
+          '</div>';
+      }).join('');
+    }
+  }catch(e){
+    toast('تعذر الجلب — تأكد من الرقم والـ PIN');
+  }
+  btn.disabled=false;btn.textContent='عرض طلباتي';
+}
+
+/* ---------- ربط ---------- */
+document.querySelectorAll('.tabt').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabt').forEach(x=>x.classList.toggle('active',x===b));
+  $('#view-catalog').hidden=b.dataset.view!=='catalog';
+  $('#view-track').hidden=b.dataset.view!=='track';
+}));
+$('#searchBox').addEventListener('input',renderFabrics);
+$('#closeFabric').addEventListener('click',()=>$('#fabricModal').hidden=true);
+$('#closeOrder').addEventListener('click',()=>$('#orderModal').hidden=true);
+$('#sendOrder').addEventListener('click',sendOrder);
+$('#trackBtn').addEventListener('click',trackOrders);
+$('#doneOk').addEventListener('click',()=>{$('#doneModal').hidden=true;document.querySelector('[data-view=track]').click()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot();

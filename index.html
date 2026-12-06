@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المشعان للأقمشة</title>
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <img src="img/logo.png" alt="المشعان للأقمشة" class="logo">
+  <div class="brand">
+    <h1>المشعان للأقمشة</h1>
+    <p class="subtitle">كتالوج الأقمشة والتفصيل</p>
+  </div>
+</header>
+
+<nav class="tabbar-top">
+  <button class="tabt active" data-view="catalog">الأقمشة</button>
+  <button class="tabt" data-view="track">تتبع طلبك</button>
+</nav>
+
+<main id="app">
+
+  <section id="view-catalog" class="view">
+    <div class="search-row">
+      <input type="search" id="searchBox" placeholder="ابحث باسم القماش أو نوعه...">
+    </div>
+    <div id="typeChips" class="chips"></div>
+    <div id="fabricList" class="fabric-list"></div>
+  </section>
+
+  <section id="view-track" class="view" hidden>
+    <div class="card track-card">
+      <h2>تتبع حالة طلبك</h2>
+      <p class="muted">ادخل رقم جوالك اللي طلبت بيه وشوف حالة طلباتك.</p>
+      <label class="field"><span>رقم الجوال</span><input type="tel" id="trackPhone" placeholder="05xxxxxxxx" inputmode="tel"></label>
+      <label class="field"><span>الرقم السري (PIN)</span><input type="password" id="trackPin" placeholder="4 أرقام" inputmode="numeric" maxlength="8"></label>
+      <button class="big-btn primary" id="trackBtn">عرض طلباتي</button>
+      <p class="muted small">أول مرة تتتبع فيها؟ اختار أي PIN وسيتسجل لطلباتك القادمة — أو استخدم رقم التتبع اللي وصلك مع الطلب.</p>
+    </div>
+    <div id="myOrders"></div>
+  </section>
+
+</main>
+
+<!-- نافذة قماش -->
+<div id="fabricModal" class="overlay" hidden>
+  <div class="sheet">
+    <button class="close-x" id="closeFabric">✕</button>
+    <div id="fabricDetail"></div>
+  </div>
+</div>
+
+<!-- نافذة طلب -->
+<div id="orderModal" class="overlay" hidden>
+  <div class="sheet">
+    <button class="close-x" id="closeOrder">✕</button>
+    <h2 id="orderTitle">طلب قماش / تفصيل</h2>
+    <div id="orderFabricName" class="muted"></div>
+    <label class="field"><span>الاسم</span><input type="text" id="oName" placeholder="اسمك الكريم"></label>
+    <label class="field"><span>رقم الجوال</span><input type="tel" id="oPhone" placeholder="05xxxxxxxx" inputmode="tel"></label>
+    <label class="field"><span>عدد الأمتار</span><input type="number" id="oMeters" min="0" step="0.5" placeholder="مثال: 3"></label>
+    <label class="field"><span>تاريخ الاستلام المطلوب (اختياري)</span><input type="date" id="oDate"></label>
+    <label class="field"><span>ملاحظات التفصيل (مقاسات، موديل...)</span><textarea id="oNotes" rows="3" placeholder="اكتب أي تفاصيل تهم الخياط"></textarea></label>
+    <button class="big-btn primary" id="sendOrder">إرسال الطلب</button>
+  </div>
+</div>
+
+<!-- نجاح الطلب -->
+<div id="doneModal" class="overlay" hidden>
+  <div class="sheet center">
+    <div class="done-ico">✅</div>
+    <h2>وصل طلبك!</h2>
+    <p>رقم التتبع بتاعك:</p>
+    <div class="track-num" id="trackNum"></div>
+    <p class="muted small">احتفظ بيه — هتقدر تتابع حالة الطلب من تبويب «تتبع طلبك».</p>
+    <button class="big-btn primary" id="doneOk">تمام</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="fb.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+@font-face{font-family:'Cairo';src:url('fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/cairo-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Cairo',system-ui,sans-serif;
+  background:#fafaf7;color:#1a1a1a;min-height:100vh;
+}
+.topbar{
+  background:#111;display:flex;align-items:center;gap:14px;
+  padding:14px 16px;border-bottom:4px solid #f7c600;
+}
+.topbar .logo{width:58px;height:58px;border-radius:50%;border:2px solid #f7c600;object-fit:cover}
+.topbar h1{color:#f7c600;font-size:1.45rem;font-weight:700}
+.subtitle{color:#ddd;font-size:.95rem;margin-top:2px}
+
+.tabbar-top{display:flex;background:#111;padding:0 12px 10px;gap:8px}
+.tabt{
+  flex:1;font-family:inherit;font-size:1.05rem;font-weight:700;
+  background:#222;color:#bbb;border:1px solid #333;border-radius:12px;
+  padding:10px;cursor:pointer;
+}
+.tabt.active{background:#f7c600;color:#111;border-color:#f7c600}
+
+#app{padding:16px;max-width:640px;margin:0 auto}
+.search-row input{
+  width:100%;font-family:inherit;font-size:1.1rem;padding:12px 16px;
+  border:2px solid #e2e2d8;border-radius:14px;background:#fff;
+}
+.search-row input:focus{outline:none;border-color:#f7c600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{
+  font-family:inherit;font-size:.95rem;font-weight:700;padding:7px 14px;
+  border-radius:999px;border:1px solid #ddd;background:#fff;color:#555;cursor:pointer;
+}
+.chip.sel{background:#111;color:#f7c600;border-color:#111}
+
+.fabric-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fabric-card{
+  background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.07);border:1px solid #eee;
+}
+.fabric-card img{width:100%;height:150px;object-fit:cover;background:#f0f0e8;display:block}
+.fabric-card .noimg{width:100%;height:150px;display:flex;align-items:center;justify-content:center;background:#f0f0e8;font-size:2.4rem}
+.fc-body{padding:10px 12px}
+.fc-name{font-size:1.05rem;font-weight:700}
+.fc-meta{font-size:.85rem;color:#777;margin-top:2px}
+.fc-price{color:#111;font-weight:700;margin-top:4px;font-size:1rem}
+.fc-price small{color:#888;font-weight:400}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 10px;margin-top:6px}
+.badge.ok{background:#e8f5e9;color:#2e7d32}
+.badge.out{background:#ffebee;color:#c62828}
+.badge.hasvid{background:#111;color:#f7c600;margin-inline-start:4px}
+
+/* النوافذ */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.overlay[hidden]{display:none}
+.sheet{
+  background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;
+  border-radius:22px 22px 0 0;padding:20px;position:relative;
+}
+.close-x{
+  position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;
+  border:0;background:#f2f2ea;font-size:1.1rem;cursor:pointer;font-weight:700;
+}
+.sheet h2{font-size:1.3rem;margin-bottom:6px}
+.center{text-align:center}
+.done-ico{font-size:3.4rem;margin:8px 0}
+.track-num{
+  font-size:1.8rem;font-weight:700;letter-spacing:2px;color:#111;
+  background:#f7c600;border-radius:14px;padding:10px;margin:10px auto;display:inline-block;min-width:180px;
+}
+
+.field{display:block;margin:12px 0}
+.field span{display:block;font-weight:700;font-size:.95rem;margin-bottom:5px}
+.field input,.field textarea,.field select{
+  width:100%;font-family:inherit;font-size:1.05rem;padding:11px 14px;
+  border:2px solid #e2e2d8;border-radius:12px;background:#fff;
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:#f7c600}
+
+.big-btn{
+  display:block;width:100%;font-family:inherit;font-size:1.2rem;font-weight:700;
+  padding:14px;border-radius:14px;border:0;cursor:pointer;margin-top:14px;
+}
+.big-btn.primary{background:#111;color:#f7c600}
+.big-btn.ghost{background:#f4f4ec;color:#111}
+.muted{color:#777;font-size:.95rem}
+.small{font-size:.85rem}
+
+/* تفاصيل القماش */
+.fd-media img{width:100%;border-radius:14px;max-height:340px;object-fit:cover}
+.fd-media video{width:100%;border-radius:14px;margin-top:10px;background:#000}
+.fd-name{font-size:1.4rem;font-weight:700;margin-top:12px}
+.fd-type{color:#777;margin:2px 0}
+.fd-price{font-size:1.3rem;font-weight:700;color:#111;margin:8px 0}
+.fd-colors{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.color-dot{width:30px;height:30px;border-radius:50%;border:2px solid #ddd}
+.fd-note{background:#fafaf0;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+
+/* تتبع الطلبات */
+.order-card{
+  background:#fff;border-radius:14px;padding:14px;margin-top:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.07);border:1px solid #eee;
+}
+.order-head{display:flex;justify-content:space-between;align-items:center}
+.order-fabric{font-weight:700;font-size:1.05rem}
+.order-track{color:#888;font-size:.85rem}
+.order-status{margin-top:8px}
+.status-pill{display:inline-block;font-weight:700;font-size:.85rem;border-radius:999px;padding:4px 14px}
+.st-new{background:#fff8e1;color:#f57f17}
+.st-sewing{background:#e3f2fd;color:#1565c0}
+.st-ready{background:#e8f5e9;color:#2e7d32}
+.st-done{background:#eceff1;color:#546e7a}
+.order-notes{margin-top:6px;font-size:.9rem;color:#666}
+.track-card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+
+.empty{text-align:center;color:#888;padding:40px 10px;font-size:1.05rem}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:#111;color:#f7c600;font-weight:700;padding:12px 22px;
+  border-radius:999px;z-index:80;box-shadow:0 4px 16px rgba(0,0,0,.3);
+}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid #f7c600;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-4px;margin-inline-end:6px}
+@keyframes spin{to{transform:rotate(360deg)}}

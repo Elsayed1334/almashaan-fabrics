@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المحل — المشعان للأقمشة</title>
+<meta name="theme-color" content="#111111">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <img src="img/logo.png" alt="المشعان" class="logo">
+  <div class="brand">
+    <h1>لوحة المحل</h1>
+    <p class="subtitle">المشعان للأقمشة</p>
+  </div>
+</header>
+
+<!-- دخول -->
+<section id="loginView" class="login-box">
+  <div class="card track-card">
+    <h2>دخول صاحب المحل</h2>
+    <p class="muted">نفس بيانات دخولك في تطبيق بيوتي سنتر.</p>
+    <label class="field"><span>البريد الإلكتروني</span><input type="email" id="admEmail" autocomplete="username"></label>
+    <label class="field"><span>كلمة المرور</span><input type="password" id="admPass" autocomplete="current-password"></label>
+    <button class="big-btn primary" id="loginBtn">دخول</button>
+  </div>
+</section>
+
+<!-- اللوحة -->
+<section id="panelView" hidden>
+  <nav class="tabbar-top" style="border-radius:0">
+    <button class="tabt active" data-aview="fabrics">الأقمشة</button>
+    <button class="tabt" data-aview="orders">الطلبات <span id="newCount"></span></button>
+  </nav>
+
+  <main id="app">
+    <section id="aview-fabrics">
+      <button class="big-btn primary" id="addFabricBtn">＋ ضيف قماش جديد</button>
+      <div id="admFabricList" class="fabric-list" style="margin-top:14px"></div>
+    </section>
+
+    <section id="aview-orders" hidden>
+      <div id="admOrderList"></div>
+    </section>
+  </main>
+
+  <!-- فورم قماش -->
+  <div id="fabricFormModal" class="overlay" hidden>
+    <div class="sheet">
+      <button class="close-x" id="closeFabricForm">✕</button>
+      <h2 id="fabricFormTitle">قماش جديد</h2>
+      <label class="field"><span>اسم القماش</span><input type="text" id="fName" placeholder="مثال: كريب حرير"></label>
+      <label class="field"><span>النوع</span><input type="text" id="fType" placeholder="مثال: حرير، قطن، كريب..."></label>
+      <label class="field"><span>سعر المتر (ر.س)</span><input type="number" id="fPrice" min="0" step="0.5"></label>
+      <label class="field"><span>الألوان (افصل بفاصلة — أسماء أو أكواد لون)</span><input type="text" id="fColors" placeholder="أسود، بيج، #8B0000"></label>
+      <label class="field"><span>الحالة</span>
+        <select id="fStatus"><option>متاح</option><option>نفد</option></select>
+      </label>
+      <label class="field"><span>ملاحظة (اختياري)</span><textarea id="fNote" rows="2"></textarea></label>
+      <div class="field"><span>صورة القماش</span>
+        <input type="file" id="fPhoto" accept="image/*">
+        <div id="photoPreview" style="margin-top:8px"></div>
+      </div>
+      <div class="field"><span>فيديو القماش (قصير — حتى 30 ثانية)</span>
+        <input type="file" id="fVideo" accept="video/*">
+        <div id="videoInfo" class="muted small" style="margin-top:6px"></div>
+      </div>
+      <button class="big-btn primary" id="saveFabricBtn">حفظ القماش</button>
+      <button class="big-btn ghost" id="delFabricBtn" hidden>حذف القماش</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+<script src="fb.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
