@@ -43,8 +43,8 @@ async function myRole(){
  const j=await r.json();return (j.fields&&j.fields.role&&j.fields.role.stringValue)||null}
 
 // ---------- الأقمشة ----------
-function fdoc(f){return{name:enc(f.name),type:enc(f.type||''),price:{doubleValue:+f.price||0},colors:enc(f.colors||''),status:enc(f.status||'متاح'),photo:enc(f.photo||''),video:enc(f.video||''),note:enc(f.note||''),created:enc(f.created||new Date().toISOString())}}
-function fdec(d){const f=d.fields||{};return{id:d.name.split('/').pop(),name:(f.name||{}).stringValue||'',type:(f.type||{}).stringValue||'',price:+((f.price||{}).doubleValue||(f.price||{}).integerValue||0),colors:(f.colors||{}).stringValue||'',status:(f.status||{}).stringValue||'متاح',photo:(f.photo||{}).stringValue||'',video:(f.video||{}).stringValue||'',note:(f.note||{}).stringValue||'',created:(f.created||{}).stringValue||''}}
+function fdoc(f){return{name:enc(f.name),code:enc(f.code||''),kind:enc(f.kind||'سادة'),type:enc(f.type||''),price:{doubleValue:+f.price||0},colors:enc(f.colors||''),status:enc(f.status||'متاح'),photo:enc(f.photo||''),video:enc(f.video||''),note:enc(f.note||''),created:enc(f.created||new Date().toISOString())}}
+function fdec(d){const f=d.fields||{};return{id:d.name.split('/').pop(),name:(f.name||{}).stringValue||'',code:(f.code||{}).stringValue||'',kind:(f.kind||{}).stringValue||'سادة',type:(f.type||{}).stringValue||'',price:+((f.price||{}).doubleValue||(f.price||{}).integerValue||0),colors:(f.colors||{}).stringValue||'',status:(f.status||{}).stringValue||'متاح',photo:(f.photo||{}).stringValue||'',video:(f.video||{}).stringValue||'',note:(f.note||{}).stringValue||'',created:(f.created||{}).stringValue||''}}
 async function listFabrics(){
  const r=await fetch(BASE+'/fb_fabrics?key='+KEY+'&pageSize=1000');
  if(!r.ok)throw new Error('list');
@@ -53,7 +53,7 @@ async function addFabric(f){
  const r=await afetch(BASE+'/fb_fabrics?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fdoc(f)})});
  if(!r.ok)throw new Error('add');return fdec(await r.json())}
 async function updateFabric(id,f){
- const mask='updateMask.fieldPaths=name&updateMask.fieldPaths=type&updateMask.fieldPaths=price&updateMask.fieldPaths=colors&updateMask.fieldPaths=status&updateMask.fieldPaths=photo&updateMask.fieldPaths=video&updateMask.fieldPaths=note';
+ const mask='updateMask.fieldPaths=name&updateMask.fieldPaths=code&updateMask.fieldPaths=kind&updateMask.fieldPaths=type&updateMask.fieldPaths=price&updateMask.fieldPaths=colors&updateMask.fieldPaths=status&updateMask.fieldPaths=photo&updateMask.fieldPaths=video&updateMask.fieldPaths=note';
  const r=await afetch(BASE+'/fb_fabrics/'+id+'?key='+KEY+'&'+mask,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fdoc(f)})});
  if(!r.ok)throw new Error('upd');return fdec(await r.json())}
 async function delFabric(id){
@@ -83,8 +83,8 @@ async function fetchVideo(vid){
  return parts.join('')}
 
 // ---------- الطلبات ----------
-function odoc(o){return{name:enc(o.name),phone:enc(o.phone),fabric:enc(o.fabric),fabricId:enc(o.fabricId||''),meters:{doubleValue:+o.meters||0},notes:enc(o.notes||''),date:enc(o.date||''),status:enc(o.status||'new'),track:enc(o.track),created:enc(o.created||new Date().toISOString())}}
-function odec(d){const f=d.fields||{};return{id:d.name.split('/').pop(),name:(f.name||{}).stringValue||'',phone:(f.phone||{}).stringValue||'',fabric:(f.fabric||{}).stringValue||'',fabricId:(f.fabricId||{}).stringValue||'',meters:+((f.meters||{}).doubleValue||(f.meters||{}).integerValue||0),notes:(f.notes||{}).stringValue||'',date:(f.date||{}).stringValue||'',status:(f.status||{}).stringValue||'new',track:(f.track||{}).stringValue||'',created:(f.created||{}).stringValue||''}}
+function odoc(o){return{name:enc(o.name),phone:enc(o.phone),fabric:enc(o.fabric),fabricId:enc(o.fabricId||''),kind:enc(o.kind||'سادة'),seller:enc(o.seller||''),meters:{doubleValue:+o.meters||0},notes:enc(o.notes||''),date:enc(o.date||''),status:enc(o.status||'new'),track:enc(o.track),created:enc(o.created||new Date().toISOString())}}
+function odec(d){const f=d.fields||{};return{id:d.name.split('/').pop(),name:(f.name||{}).stringValue||'',phone:(f.phone||{}).stringValue||'',fabric:(f.fabric||{}).stringValue||'',fabricId:(f.fabricId||{}).stringValue||'',kind:(f.kind||{}).stringValue||'',seller:(f.seller||{}).stringValue||'',meters:+((f.meters||{}).doubleValue||(f.meters||{}).integerValue||0),notes:(f.notes||{}).stringValue||'',date:(f.date||{}).stringValue||'',status:(f.status||{}).stringValue||'new',track:(f.track||{}).stringValue||'',created:(f.created||{}).stringValue||''}}
 async function addOrder(o){
  const r=await fetch(BASE+'/fb_orders?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:odoc(o)})});
  if(!r.ok)throw new Error('order');return odec(await r.json())}
@@ -97,9 +97,43 @@ async function myOrders(phone){
  const r=await afetch(BASE+':runQuery?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});
  if(!r.ok)throw new Error('myorders');
  const j=await r.json();return j.filter(x=>x.document).map(x=>odec(x.document)).sort((a,b)=>(b.created>a.created?1:-1))}
-async function setOrderStatus(id,st){
- const r=await afetch(BASE+'/fb_orders/'+id+'?key='+KEY+'&updateMask.fieldPaths=status',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{status:enc(st)}})});
+async function setOrderStatus(id,st,seller){
+ const fields={status:enc(st)};let mask='updateMask.fieldPaths=status';
+ if(seller){fields.seller=enc(seller);mask+='&updateMask.fieldPaths=seller'}
+ const r=await afetch(BASE+'/fb_orders/'+id+'?key='+KEY+'&'+mask,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
  if(!r.ok)throw new Error('ost')}
+async function listOrdersByKind(kind){
+ const q={structuredQuery:{from:[{collectionId:'fb_orders'}],where:{fieldFilter:{field:{fieldPath:'kind'},op:'EQUAL',value:{stringValue:kind}}},limit:500}};
+ const r=await afetch(BASE+':runQuery?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});
+ if(!r.ok)throw new Error('olist');
+ const j=await r.json();return j.filter(x=>x.document).map(x=>odec(x.document)).sort((a,b)=>(b.created>a.created?1:-1))}
 
-return{signIn,signUp,staffSignIn,custSignIn,myRole,sess,saveSess,normPhone,listFabrics,addFabric,updateFabric,delFabric,uploadVideo,fetchVideo,addOrder,listOrders,myOrders,setOrderStatus,rid};
+// ---------- موظفو المحل (صلاحيات سادة/مطرز) ----------
+function empEmail(u){u=String(u).toLowerCase();return u.includes('@')?u:u+'@staff.almashaan.app'}
+async function empSignIn(username,password){
+ const a=await signIn(empEmail(username),password);
+ const r=await afetch(BASE+'/fb_staff/'+a.uid+'?key='+KEY);
+ if(!r.ok){saveSess(null);throw new Error('nostaff')}
+ const j=await r.json();const f=j.fields||{};
+ return{role:(f.role||{}).stringValue||'',name:(f.name||{}).stringValue||''}}
+async function empMe(){
+ const a=sess();if(!a)return null;
+ const r=await afetch(BASE+'/fb_staff/'+a.uid+'?key='+KEY);
+ if(!r.ok)return null;
+ const j=await r.json();const f=j.fields||{};
+ return{role:(f.role||{}).stringValue||'',name:(f.name||{}).stringValue||''}}
+async function addEmp(username,name,password,role){
+ const keep=sess();
+ const a=await signUp(empEmail(username),password);
+ saveSess(keep);
+ const f={name:enc(name),username:enc(username),role:enc(role)};
+ const r=await afetch(BASE+'/fb_staff/'+a.uid+'?key='+KEY,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f})});
+ if(!r.ok)throw new Error('save')}
+async function listEmps(){
+ const r=await afetch(BASE+'/fb_staff?key='+KEY+'&pageSize=200');if(!r.ok)throw new Error('emps');
+ const j=await r.json();return(j.documents||[]).map(d=>({uid:d.name.split('/').pop(),name:(d.fields.name||{}).stringValue||'',username:(d.fields.username||{}).stringValue||'',role:(d.fields.role||{}).stringValue||''}))}
+async function delEmp(uid){
+ const r=await afetch(BASE+'/fb_staff/'+uid+'?key='+KEY,{method:'DELETE'});if(!r.ok)throw new Error('delemp')}
+
+return{signIn,signUp,staffSignIn,custSignIn,empSignIn,empMe,addEmp,listEmps,delEmp,listOrdersByKind,myRole,sess,saveSess,normPhone,listFabrics,addFabric,updateFabric,delFabric,uploadVideo,fetchVideo,addOrder,listOrders,myOrders,setOrderStatus,rid};
 })();

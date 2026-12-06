@@ -6,7 +6,7 @@
 <title>لوحة المحل — المشعان للأقمشة</title>
 <meta name="theme-color" content="#111111">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -21,8 +21,12 @@
 <!-- دخول -->
 <section id="loginView" class="login-box">
   <div class="card track-card">
-    <h2>دخول صاحب المحل</h2>
-    <p class="muted">نفس بيانات دخولك في تطبيق بيوتي سنتر.</p>
+    <h2>دخول اللوحة</h2>
+    <div class="tabs3" style="display:flex;gap:8px;margin:10px 0">
+      <button class="tabt active" data-ltab="admin" style="flex:1">المدير</button>
+      <button class="tabt" data-ltab="emp" style="flex:1">الموظفين</button>
+    </div>
+    <p class="muted" id="loginHint">نفس بيانات دخولك في تطبيق بيوتي سنتر.</p>
     <label class="field"><span>اسم المستخدم</span><input type="text" id="admUser" autocomplete="username" placeholder="مثال: مدير"></label>
     <label class="field"><span>كلمة المرور</span><input type="password" id="admPass" autocomplete="current-password"></label>
     <button class="big-btn primary" id="loginBtn">دخول</button>
@@ -34,6 +38,7 @@
   <nav class="tabbar-top" style="border-radius:0">
     <button class="tabt active" data-aview="fabrics">الأقمشة</button>
     <button class="tabt" data-aview="orders">الطلبات <span id="newCount"></span></button>
+    <button class="tabt" data-aview="emps" id="empsTab">الموظفين</button>
   </nav>
 
   <main id="app">
@@ -45,6 +50,21 @@
     <section id="aview-orders" hidden>
       <div id="admOrderList"></div>
     </section>
+
+    <section id="aview-emps" hidden>
+      <div class="card">
+        <h2>إضافة موظف</h2>
+        <p class="muted small">كل موظف له اسم مستخدم وكلمة مرور، وصلاحية واحدة: يشوف طلبات السادة بس أو طلبات المطرز بس، ويجهّزها.</p>
+        <label class="field"><span>اسم المستخدم (بالإنجليزي أو عربي)</span><input type="text" id="eUser"></label>
+        <label class="field"><span>اسم الموظف (يظهر كبائع على الطلب)</span><input type="text" id="eName"></label>
+        <label class="field"><span>كلمة المرور</span><input type="password" id="ePass"></label>
+        <label class="field"><span>الصلاحية</span>
+          <select id="eRole"><option value="sada">طلبات السادة</option><option value="matraz">طلبات المطرز</option></select>
+        </label>
+        <button class="big-btn primary" id="addEmpBtn">إضافة الموظف</button>
+      </div>
+      <div id="empList" style="margin-top:14px"></div>
+    </section>
   </main>
 
   <!-- فورم قماش -->
@@ -53,6 +73,10 @@
       <button class="close-x" id="closeFabricForm">✕</button>
       <h2 id="fabricFormTitle">قماش جديد</h2>
       <label class="field"><span>اسم القماش</span><input type="text" id="fName" placeholder="مثال: كريب حرير"></label>
+      <label class="field"><span>كود الصنف</span><input type="text" id="fCode" placeholder="مثال: KR-101"></label>
+      <label class="field"><span>سادة ولا مطرز؟</span>
+        <select id="fKind"><option>سادة</option><option>مطرز</option></select>
+      </label>
       <label class="field"><span>النوع</span><input type="text" id="fType" placeholder="مثال: حرير، قطن، كريب..."></label>
       <label class="field"><span>سعر المتر (ر.س)</span><input type="number" id="fPrice" min="0" step="0.5"></label>
       <label class="field"><span>الألوان (افصل بفاصلة — أسماء أو أكواد لون)</span><input type="text" id="fColors" placeholder="أسود، بيج، #8B0000"></label>
@@ -75,7 +99,7 @@
 </section>
 
 <div id="toast" class="toast" hidden></div>
-<script src="fb.js?v=3"></script>
-<script src="admin.js?v=3"></script>
+<script src="fb.js?v=7"></script>
+<script src="admin.js?v=7"></script>
 </body>
 </html>

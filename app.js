@@ -44,7 +44,7 @@ function renderFabrics(){
       (f.photo?'<img loading="lazy" src="'+f.photo+'" alt="'+esc(f.name)+'">':'<div class="noimg">🧵</div>')+
       '<div class="fc-body">'+
       '<div class="fc-name">'+esc(f.name)+'</div>'+
-      '<div class="fc-meta">'+esc(f.type||'')+'</div>'+
+      '<div class="fc-meta">'+(f.code?esc(f.code)+' — ':'')+esc(f.kind||'سادة')+' — '+esc(f.type||'')+'</div>'+
       (f.price?'<div class="fc-price">'+f.price+' <small>ر.س / متر</small></div>':'')+
       '<span class="badge '+(f.status==='متاح'?'ok':'out')+'">'+esc(f.status)+'</span>'+
       (f.video?'<span class="badge hasvid">▶ فيديو</span>':'')+
@@ -64,7 +64,7 @@ async function openFabric(f){
     (f.video?'<div id="vidWrap" style="margin-top:10px"><button class="big-btn ghost" id="loadVid">▶ تحميل الفيديو</button></div>':'')+
     '</div>'+
     '<div class="fd-name">'+esc(f.name)+'</div>'+
-    '<div class="fd-type">'+esc(f.type||'')+(f.status?' — '+esc(f.status):'')+'</div>'+
+    '<div class="fd-type">'+(f.code?'كود: '+esc(f.code)+' — ':'')+esc(f.kind||'سادة')+' — '+esc(f.type||'')+(f.status?' — '+esc(f.status):'')+'</div>'+
     (f.price?'<div class="fd-price">'+f.price+' ر.س / متر</div>':'')+
     (colors.length?'<div class="fd-colors">'+colors.map(c=>'<span class="color-dot" title="'+esc(c)+'" style="background:'+esc(c)+'"></span>').join('')+'</div>':'')+
     (f.note?'<div class="fd-note">'+esc(f.note)+'</div>':'')+
@@ -107,7 +107,7 @@ async function sendOrder(){
   const btn=$('#sendOrder');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>جاري الإرسال...';
   try{
     const track=('AM'+Date.now().toString(36).toUpperCase().slice(-6));
-    await FBFB.addOrder({name,phone:FBFB.normPhone(phone),fabric:currentFabric.name,fabricId:currentFabric.id,meters,notes,date,track});
+    await FBFB.addOrder({name,phone:FBFB.normPhone(phone),fabric:currentFabric.name,fabricId:currentFabric.id,kind:currentFabric.kind||'سادة',meters,notes,date,track});
     save('fb_me',{name,phone});
     $('#orderModal').hidden=true;
     $('#trackNum').textContent=track;

@@ -1,30 +1,63 @@
-/* المشعان للأقمشة — لوحة صاحب المحل */
+/* المشعان للأقمشة — لوحة المحل (مدير + موظفين بصلاحيات) */
 'use strict';
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2000)}
-function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','&gt;':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 
-let FABRICS=[],ORDERS=[],editing=null,pendingPhoto='',pendingVideoFile=null,keepVideo='';
+let FABRICS=[],ORDERS=[],EMPS=[],editing=null,pendingPhoto='',pendingVideoFile=null,keepVideo='';
+let ME={role:null,name:''}; // admin | sada | matraz
+const KIND_LBL={sada:'سادة',matraz:'مطرز'};
 
 /* ---------- دخول ---------- */
+let loginTab='admin';
+function switchLoginTab(t){
+  loginTab=t;
+  document.querySelectorAll('[data-ltab]').forEach(b=>b.classList.toggle('active',b.dataset.ltab===t));
+  $('#loginHint').textContent=t==='admin'?'نفس بيانات دخولك في تطبيق بيوتي سنتر.':'اسم المستخدم وكلمة المرور اللي المدير سجّلك بيهم.';
+}
 async function login(){
   const btn=$('#loginBtn');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>لحظة...';
   try{
-    await FBFB.staffSignIn($('#admUser').value.trim(),$('#admPass').value);
-    const role=await FBFB.myRole();
-    if(role!=='admin'){toast('هذا الحساب ليس حساب مدير');FBFB.saveSess(null);}
-    else{enterPanel();}
+    if(loginTab==='admin'){
+      await FBFB.staffSignIn($('#admUser').value.trim(),$('#admPass').value);
+      const role=await FBFB.myRole();
+      if(role!=='admin'){toast('هذا الحساب ليس حساب مدير');FBFB.saveSess(null);}
+      else{ME={role:'admin',name:'المدير'};enterPanel();}
+    }else{
+      const me=await FBFB.empSignIn($('#admUser').value.trim(),$('#admPass').value);
+      if(!me.role){toast('هذا الحساب ليس حساب موظف');FBFB.saveSess(null);}
+      else{ME={role:me.role,name:me.name||'موظف'};enterPanel();}
+    }
   }catch(e){toast('بيانات الدخول غير صحيحة')}
   btn.disabled=false;btn.textContent='دخول';
 }
 async function tryRestore(){
   if(!FBFB.sess())return;
-  try{const role=await FBFB.myRole();if(role==='admin')enterPanel();}catch(e){}
+  try{
+    const role=await FBFB.myRole();
+    if(role==='admin'){ME={role:'admin',name:'المدير'};enterPanel();return}
+  }catch(e){}
+  try{
+    const me=await FBFB.empMe();
+    if(me&&me.role){ME={role:me.role,name:me.name||'موظف'};enterPanel()}
+  }catch(e){}
 }
 function enterPanel(){
   $('#loginView').hidden=true;$('#panelView').hidden=false;
-  refreshFabrics();refreshOrders();
+  const isAdm=ME.role==='admin';
+  // الموظف يشوف الطلبات بس
+  document.querySelector('[data-aview="fabrics"]').hidden=!isAdm;
+  $('#empsTab').hidden=!isAdm;
+  if(isAdm){refreshFabrics();refreshEmps();switchAview('fabrics')}
+  else switchAview('orders');
+  refreshOrders();
   setInterval(refreshOrders,60000);
+}
+function switchAview(v){
+  document.querySelectorAll('[data-aview]').forEach(x=>x.classList.toggle('active',x.dataset.aview===v));
+  $('#aview-fabrics').hidden=v!=='fabrics';
+  $('#aview-orders').hidden=v!=='orders';
+  $('#aview-emps').hidden=v!=='emps';
 }
 
 /* ---------- الأقمشة ---------- */
@@ -39,7 +72,7 @@ function renderAdmFabrics(){
     d.innerHTML=
       (f.photo?'<img loading="lazy" src="'+f.photo+'">':'<div class="noimg">🧵</div>')+
       '<div class="fc-body"><div class="fc-name">'+esc(f.name)+'</div>'+
-      '<div class="fc-meta">'+esc(f.type||'')+(f.price?' — '+f.price+' ر.س/م':'')+'</div>'+
+      '<div class="fc-meta">'+(f.code?'كود: '+esc(f.code)+' — ':'')+esc(f.kind||'سادة')+' — '+esc(f.type||'')+(f.price?' — '+f.price+' ر.س/م':'')+'</div>'+
       '<span class="badge '+(f.status==='متاح'?'ok':'out')+'">'+esc(f.status)+'</span>'+
       (f.video?'<span class="badge hasvid">▶</span>':'')+'</div>';
     d.onclick=()=>openForm(f);
@@ -49,7 +82,8 @@ function renderAdmFabrics(){
 function openForm(f){
   editing=f||null;pendingPhoto=f?f.photo:'';pendingVideoFile=null;keepVideo=f?f.video:'';
   $('#fabricFormTitle').textContent=f?'تعديل قماش':'قماش جديد';
-  $('#fName').value=f?f.name:'';$('#fType').value=f?f.type:'';
+  $('#fName').value=f?f.name:'';$('#fCode').value=f?f.code||'':'';$('#fKind').value=f?f.kind||'سادة':'سادة';
+  $('#fType').value=f?f.type:'';
   $('#fPrice').value=f&&f.price?f.price:'';$('#fColors').value=f?f.colors:'';
   $('#fStatus').value=f?f.status:'متاح';$('#fNote').value=f?f.note:'';
   $('#photoPreview').innerHTML=pendingPhoto?'<img src="'+pendingPhoto+'" style="max-width:140px;border-radius:10px">':'';
@@ -85,7 +119,7 @@ async function saveFabric(){
       const b64=await readB64(pendingVideoFile);
       videoId=await FBFB.uploadVideo(b64);
     }
-    const data={name,type:$('#fType').value.trim(),price:parseFloat($('#fPrice').value)||0,
+    const data={name,code:$('#fCode').value.trim(),kind:$('#fKind').value,type:$('#fType').value.trim(),price:parseFloat($('#fPrice').value)||0,
       colors:$('#fColors').value.trim(),status:$('#fStatus').value,note:$('#fNote').value.trim(),
       photo:pendingPhoto,video:videoId,created:editing?editing.created:new Date().toISOString()};
     if(editing)await FBFB.updateFabric(editing.id,data);
@@ -108,7 +142,8 @@ const NEXT={new:'sewing',sewing:'ready',ready:'done'};
 const NEXT_LBL={new:'ابدأ التفصيل',sewing:'جهّز للاستلام',ready:'تسليم'};
 async function refreshOrders(){
   try{
-    ORDERS=await FBFB.listOrders();renderOrders();
+    ORDERS=ME.role==='admin'?await FBFB.listOrders():await FBFB.listOrdersByKind(KIND_LBL[ME.role]||ME.role);
+    renderOrders();
     const n=ORDERS.filter(o=>o.status==='new').length;
     $('#newCount').textContent=n?'('+n+')':'';
   }catch(e){}
@@ -122,6 +157,7 @@ function renderOrders(){
     return '<div class="order-card">'+
       '<div class="order-head"><span class="order-fabric">'+esc(o.fabric)+'</span>'+
       '<span class="order-track">'+esc(o.track)+'</span></div>'+
+      '<div class="muted small">'+esc(o.kind||'سادة')+(o.seller?' — البائع: '+esc(o.seller):'')+'</div>'+
       '<div class="muted small">'+esc(o.name)+' — '+esc(o.phone)+'</div>'+
       '<div class="muted small">'+o.meters+' متر'+(o.date?' — استلام '+esc(o.date):'')+'</div>'+
       (o.notes?'<div class="order-notes">'+esc(o.notes)+'</div>':'')+
@@ -132,18 +168,48 @@ function renderOrders(){
   }).join('');
 }
 
+/* ---------- الموظفين ---------- */
+async function refreshEmps(){
+  try{
+    EMPS=await FBFB.listEmps();
+    const w=$('#empList');
+    w.innerHTML=EMPS.length?EMPS.map(u=>
+      '<div class="card" style="display:flex;align-items:center;gap:10px;padding:12px 14px">'+
+      '<b style="flex:1">'+esc(u.name)+' <span class="muted">('+esc(u.username)+') — '+esc(KIND_LBL[u.role]||u.role)+'</span></b>'+
+      '<button class="chip" data-delemp="'+u.uid+'" data-ename="'+esc(u.name)+'">حذف</button></div>'
+    ).join(''):'<div class="empty">لا يوجد موظفين بعد</div>';
+  }catch(e){}
+}
+async function addEmp(){
+  const u=$('#eUser').value.trim(),n=$('#eName').value.trim(),p=$('#ePass').value,r=$('#eRole').value;
+  if(u.length<2){toast('اكتب اسم المستخدم');return}
+  if(n.length<2){toast('اكتب اسم الموظف');return}
+  if(p.length<6){toast('كلمة المرور 6 أحرف على الأقل');return}
+  const btn=$('#addEmpBtn');btn.disabled=true;
+  try{
+    await FBFB.addEmp(u,n,p,r);
+    $('#eUser').value='';$('#eName').value='';$('#ePass').value='';
+    toast('اتضاف ✅');refreshEmps();
+  }catch(e){toast('تعذر الإضافة — ممكن اسم المستخدم مستخدم قبل كده')}
+  btn.disabled=false;
+}
+
 /* ---------- ربط ---------- */
+document.querySelectorAll('[data-ltab]').forEach(b=>b.addEventListener('click',()=>switchLoginTab(b.dataset.ltab)));
 $('#loginBtn').addEventListener('click',login);
 $('#admPass').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-document.querySelectorAll('[data-aview]').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('[data-aview]').forEach(x=>x.classList.toggle('active',x===b));
-  $('#aview-fabrics').hidden=b.dataset.aview!=='fabrics';
-  $('#aview-orders').hidden=b.dataset.aview!=='orders';
-}));
+document.querySelectorAll('[data-aview]').forEach(b=>b.addEventListener('click',()=>switchAview(b.dataset.aview)));
 $('#addFabricBtn').addEventListener('click',()=>openForm(null));
 $('#closeFabricForm').addEventListener('click',()=>$('#fabricFormModal').hidden=true);
 $('#saveFabricBtn').addEventListener('click',saveFabric);
 $('#delFabricBtn').addEventListener('click',delFabric);
+$('#addEmpBtn').addEventListener('click',addEmp);
+$('#empList').addEventListener('click',async e=>{
+  const uid=e.target.dataset&&e.target.dataset.delemp;
+  if(!uid)return;
+  if(!confirm('تحذف الموظف «'+(e.target.dataset.ename||'')+'»؟ لن يقدر يدخل تاني.'))return;
+  try{await FBFB.delEmp(uid);refreshEmps();}catch(err){toast('تعذر الحذف')}
+});
 $('#fPhoto').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   try{pendingPhoto=await readPhoto(f);
@@ -156,6 +222,6 @@ $('#fVideo').addEventListener('change',e=>{
 });
 $('#admOrderList').addEventListener('click',async e=>{
   const id=e.target.dataset&&e.target.dataset.adv,to=e.target.dataset&&e.target.dataset.to;
-  if(id&&to){try{await FBFB.setOrderStatus(id,to);refreshOrders();}catch(err){toast('تعذر التحديث')}}
+  if(id&&to){try{await FBFB.setOrderStatus(id,to,ME.name);refreshOrders();}catch(err){toast('تعذر التحديث')}}
 });
 tryRestore();

@@ -1,6 +1,6 @@
-const CACHE='almashaan-v6';
+const CACHE='almashaan-v7';
 const SHELL=[
-  './','./index.html','./admin.html','./style.css?v=6','./app.js?v=5','./admin.js?v=3','./fb.js?v=3','./manifest.json',
+  './','./index.html','./admin.html','./style.css?v=7','./app.js?v=7','./admin.js?v=7','./fb.js?v=7','./manifest.json',
   './img/icon-192.png','./img/icon-512.png','./img/logo.png',
   './fonts/cairo-400.woff2','./fonts/cairo-700.woff2'
 ];
