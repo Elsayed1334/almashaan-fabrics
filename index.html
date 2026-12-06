@@ -7,11 +7,17 @@
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
-<header class="topbar">
+<header class="hero" id="hero">
+  <img src="img/logo.png" alt="المشعان للأقمشة">
+  <h1>المشعان للأقمشة</h1>
+  <p>اختار قماشك واطلب تفصيلك أونلاين في دقيقة</p>
+</header>
+
+<header class="topbar" id="topbar" hidden>
   <img src="img/logo.png" alt="المشعان للأقمشة" class="logo">
   <div class="brand">
     <h1>المشعان للأقمشة</h1>
@@ -19,14 +25,27 @@
   </div>
 </header>
 
-<nav class="tabbar-top">
+<nav class="tabbar-top" id="tabbar" hidden>
   <button class="tabt active" data-view="catalog">الأقمشة</button>
   <button class="tabt" data-view="track">تتبع طلبك</button>
 </nav>
 
 <main id="app">
 
-  <section id="view-catalog" class="view">
+  <section id="view-welcome" class="view">
+    <div class="card entry">
+      <div class="big">🧵</div>
+      <h2>أهلًا بك في المشعان للأقمشة</h2>
+      <button class="big-btn primary xl" id="goCatalog">تصفّح الأقمشة</button>
+      <div class="entryrow">
+        <button class="mini-btn" id="goTrack">تتبع طلبك</button>
+        <a class="mini-btn" href="admin.html">دخول المدير</a>
+      </div>
+    </div>
+    <footer class="foot">المشعان للأقمشة © ٢٠٢٦</footer>
+  </section>
+
+  <section id="view-catalog" class="view" hidden>
     <div class="search-row">
       <input type="search" id="searchBox" placeholder="ابحث باسم القماش أو نوعه...">
     </div>
@@ -86,6 +105,6 @@
 <div id="toast" class="toast" hidden></div>
 
 <script src="fb.js?v=3"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

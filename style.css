@@ -127,3 +127,15 @@ body{
 }
 .spinner{display:inline-block;width:18px;height:18px;border:3px solid #f7c600;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-4px;margin-inline-end:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* صفحة الترحيب */
+.hero{background:#111;color:#f7c600;padding:36px 16px 28px;text-align:center;border-radius:0 0 34px 34px;border-bottom:4px solid #f7c600}
+.hero img{width:88px;height:88px;border-radius:50%;border:3px solid #f7c600;object-fit:cover;background:#000}
+.hero h1{font-size:30px;font-weight:800;margin-top:10px}
+.hero p{color:#ddd;margin-top:4px;font-size:15px}
+.entry{text-align:center;padding:30px 16px}
+.entry .big{font-size:52px}
+.entryrow{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.mini-btn{display:inline-block;padding:9px 18px;text-decoration:none;background:#f4f4ec;color:#111;border-radius:12px;font-weight:700;border:1px solid #ddd;font-family:inherit;font-size:1rem;cursor:pointer}
+.big-btn.xl{font-size:21px;padding:18px}
+.foot{text-align:center;color:#888;font-size:.9rem;margin:22px 0 30px}

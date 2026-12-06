@@ -150,16 +150,23 @@ async function trackOrders(){
 }
 
 /* ---------- ربط ---------- */
-document.querySelectorAll('.tabt').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tabt').forEach(x=>x.classList.toggle('active',x===b));
-  $('#view-catalog').hidden=b.dataset.view!=='catalog';
-  $('#view-track').hidden=b.dataset.view!=='track';
-}));
+function show(name){
+  const inApp=name!=='welcome';
+  $('#hero').hidden=inApp;$('#topbar').hidden=!inApp;$('#tabbar').hidden=!inApp;
+  $('#view-welcome').hidden=name!=='welcome';
+  $('#view-catalog').hidden=name!=='catalog';
+  $('#view-track').hidden=name!=='track';
+  document.querySelectorAll('.tabt').forEach(x=>x.classList.toggle('active',x.dataset.view===name));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.tabt').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+$('#goCatalog').addEventListener('click',()=>show('catalog'));
+$('#goTrack').addEventListener('click',()=>show('track'));
 $('#searchBox').addEventListener('input',renderFabrics);
 $('#closeFabric').addEventListener('click',()=>$('#fabricModal').hidden=true);
 $('#closeOrder').addEventListener('click',()=>$('#orderModal').hidden=true);
 $('#sendOrder').addEventListener('click',sendOrder);
 $('#trackBtn').addEventListener('click',trackOrders);
-$('#doneOk').addEventListener('click',()=>{$('#doneModal').hidden=true;document.querySelector('[data-view=track]').click()});
+$('#doneOk').addEventListener('click',()=>{$('#doneModal').hidden=true;show('track')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 boot();
