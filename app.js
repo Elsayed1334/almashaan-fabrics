@@ -141,7 +141,7 @@ async function sendOrder(){
       .concat(orderType==='تفصيل'?['ملحوظة: هحضر للمحل لأخذ المقاسات وتفاصيل الموديل، ويتم التوجه للمصمم الموجود بالصالة بعد أخذ القماش — والمبلغ المحول يشمل فقط قيمة القماش']:[])
       .concat(notes?['ملاحظات: '+notes]:[])
       .concat(pendingReceipt?['✅ صورة التحويل مرفقة مع الطلب']:[]).join('\n');
-    $('#waSend').href='https://wa.me/966539826606?text='+encodeURIComponent(waMsg);
+    $('#waSend').href='https://wa.me/966509384995?text='+encodeURIComponent(waMsg);
     $('#doneModal').hidden=false;
     $('#oNotes').value='';$('#oMeters').value='';$('#oDate').value='';
   }catch(e){
