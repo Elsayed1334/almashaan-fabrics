@@ -58,3 +58,17 @@ window.WA_CONFIG = {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* يخفي زرار الواتساب العائم وهو البانر مفتوح */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'body.wa-open #waFab{visibility:hidden!important;pointer-events:none!important}';
+  document.head.appendChild(st);
+  function sync() {
+    var sh = document.getElementById('waSheet');
+    if (sh) document.body.classList.toggle('wa-open', sh.classList.contains('on'));
+  }
+  var mo = new MutationObserver(sync);
+  mo.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+})();
