@@ -1,4 +1,4 @@
-const CACHE='nasej-v2';
+const CACHE='nasej-v3';
 const SHELL=[
   './','./index.html','./admin.html','./style.css?v=20','./admin.css?v=1','./app.js?v=11','./admin.js?v=11','./fb.js?v=11','./wa.js?v=2','./manifest.json',
   './img/icon-192.png','./img/icon-512.png','./img/logo.png','./img/favicon.png','./img/apple-touch-icon.png','./img/og.png',
