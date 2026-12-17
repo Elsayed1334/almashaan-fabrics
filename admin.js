@@ -1,4 +1,4 @@
-/* المشعان للأقمشة — لوحة المحل (مدير + موظفين بصلاحيات) */
+/* نسيج (NASEJ) — لوحة المحل (مدير + موظفين بصلاحيات) */
 'use strict';
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2000)}

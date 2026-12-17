@@ -1,4 +1,4 @@
-/* المشعان للأقمشة — واجهة العميل */
+/* نسيج (NASEJ) — واجهة العميل */
 'use strict';
 const $=s=>document.querySelector(s);
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -137,7 +137,7 @@ async function sendOrder(){
     save('fb_me',{name,phone});
     $('#orderModal').hidden=true;
     $('#trackNum').textContent=track;
-    const waMsg=['طلب جديد من تطبيق المشعان للأقمشة','رقم التتبع: '+track,'الاسم: '+name,'الجوال: '+FBFB.normPhone(phone),'القماش: '+currentFabric.name,'النوع: '+(currentFabric.kind||'سادة'),'الطلب: '+orderType,'الكمية: '+meters+' '+(currentFabric.unit||'متر'),'يوم الاستلام: '+date]
+    const waMsg=['طلب جديد من موقع نسيج','رقم التتبع: '+track,'الاسم: '+name,'الجوال: '+FBFB.normPhone(phone),'القماش: '+currentFabric.name,'النوع: '+(currentFabric.kind||'سادة'),'الطلب: '+orderType,'الكمية: '+meters+' '+(currentFabric.unit||'متر'),'يوم الاستلام: '+date]
       .concat(orderType==='تفصيل'?['ملحوظة: هحضر للمحل لأخذ المقاسات وتفاصيل الموديل، ويتم التوجه للمصمم الموجود بالصالة بعد أخذ القماش — والمبلغ المحول يشمل فقط قيمة القماش']:[])
       .concat(notes?['ملاحظات: '+notes]:[])
       .concat(pendingReceipt?['✅ صورة التحويل مرفقة مع الطلب']:[]).join('\n');

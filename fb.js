@@ -1,4 +1,4 @@
-// طبقة Firestore + Firebase Auth عبر REST — مشروع beauty-center-9ea55 (مجموعات المشعان للأقمشة)
+// طبقة Firestore + Firebase Auth عبر REST — مشروع beauty-center-9ea55 (مجموعات نسيج)
 window.FBFB=(function(){
 const KEY='AIzaSyBNl5VQKROndCfSU_rJkBsPnDnozosGLNs';
 const BASE='https://firestore.googleapis.com/v1/projects/beauty-center-9ea55/databases/(default)/documents';

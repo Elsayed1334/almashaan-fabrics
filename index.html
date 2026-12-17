@@ -3,57 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>المشعان للأقمشة</title>
-<meta name="theme-color" content="#111111">
+<title>نسيج — أقمشة وتفصيل على المقاس</title>
+<meta name="description" content="نسيج: بيت الأقمشة والتفصيل. تصفّح كتالوج الأقمشة، احجز قماشك أونلاين، واطلب التفصيل على مقاسك.">
+<meta name="theme-color" content="#06283D">
+<link rel="canonical" href="https://almashaan.itqan-ifrs.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="نسيج">
+<meta property="og:title" content="نسيج — أقمشة وتفصيل على المقاس">
+<meta property="og:description" content="خامات مختارة وتفصيل على مقاسك. تصفّح الكتالوج واحجز أونلاين.">
+<meta property="og:image" content="https://almashaan.itqan-ifrs.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://almashaan.itqan-ifrs.com/img/og.png">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=20">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-1QWMDDZC1F");</script>
-  <link rel="canonical" href="https://almashaan.itqan-ifrs.com/">
 </head>
 <body>
 
-<header class="hero" id="hero">
-  <img src="img/logo.png" alt="المشعان للأقمشة">
-  <h1>المشعان للأقمشة</h1>
-  <p>اختار قماشك واطلب تفصيلك أونلاين في دقيقة</p>
-</header>
+<!-- ======= الصفحة الرئيسية ======= -->
+<section id="hero">
+  <div class="hero-wash" aria-hidden="true"></div>
 
-<header class="topbar" id="topbar" hidden>
-  <img src="img/logo.png" alt="المشعان للأقمشة" class="logo">
-  <div class="brand">
-    <h1>المشعان للأقمشة</h1>
-    <p class="subtitle">كتالوج الأقمشة والتفصيل</p>
+  <header class="hd">
+    <a class="brand" href="./" aria-label="نسيج">
+      <img class="brand-ico" src="img/icon-192.png" alt="">
+      <span class="brand-txt"><b>نسيج</b><i>NASEJ</i></span>
+    </a>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a class="navlink" href="./">الرئيسية</a>
+      <button class="navlink tabt" type="button" data-view="catalog">الأقمشة</button>
+      <button class="navlink tabt" type="button" data-view="track" id="goTrack">الطلبات</button>
+      <a class="navlink" href="#contact">تواصل</a>
+    </nav>
+    <a class="hd-wa" id="hdWa" href="https://wa.me/966509384995" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.6.12.17 1.77 2.83 4.3 3.86.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.19.21-.58.21-1.08.14-1.19-.06-.11-.23-.18-.48-.3"/></svg>
+      <span>واتساب</span>
+    </a>
+  </header>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">بيت الأقمشة والتفصيل</p>
+      <h1>خامات مختارة<br><em>وتفصيل على مقاسك</em></h1>
+      <p class="lede">من أول لفة قماش لآخر غرزة: كتالوج أقمشة متجدّد، حجز أونلاين، وتفصيل عندنا في المحل.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" id="goCatalog" type="button">تصفّح الأقمشة</button>
+        <a class="btn-ghost" id="heroWa" href="https://wa.me/966509384995" target="_blank" rel="noopener">اطلب على واتساب</a>
+      </div>
+      <ul class="hero-facts">
+        <li>أسعار بالمتر</li>
+        <li>حجز وتتبّع الطلب</li>
+        <li>تفصيل بالمقاس</li>
+      </ul>
+    </div>
+    <div class="hero-plate">
+      <img src="img/logo.png" alt="شعار نسيج NASEJ">
+      <div class="tagline">
+        <p class="tg-main">كل خيط يبدأ بفكرة... وكل فكرة تستحق نسيجًا مميزًا.</p>
+        <p class="tg-sub">منصة متكاملة لعالم الأقمشة</p>
+      </div>
+    </div>
   </div>
-</header>
+</section>
 
-<nav class="tabbar-top" id="tabbar" hidden>
-  <button class="tabt active" data-view="catalog">الأقمشة</button>
-  <button class="tabt" data-view="track">تتبع طلبك</button>
+<!-- ======= شريط التطبيق ======= -->
+<header id="topbar" hidden>
+  <a class="brand brand-sm" href="./">
+    <img class="brand-ico" src="img/icon-192.png" alt="">
+    <span class="brand-txt"><b>نسيج</b><i>NASEJ</i></span>
+  </a>
+  <nav class="nav" aria-label="أقسام الموقع">
+    <a class="navlink" href="./">الرئيسية</a>
+    <button class="navlink tabt" type="button" data-view="catalog">الأقمشة</button>
+    <button class="navlink tabt" type="button" data-view="track">الطلبات</button>
+    <a class="navlink" href="#contact">تواصل</a>
+  </nav>
+</header>
+<nav id="tabbar" hidden aria-label="التنقل">
+  <button class="tabt" type="button" data-view="catalog">الأقمشة</button>
+  <button class="tabt" type="button" data-view="track">الطلبات</button>
 </nav>
 
 <main id="app">
 
+  <!-- ======= أقسام الرئيسية ======= -->
   <section id="view-welcome" class="view">
-    <div class="card entry">
-      <div class="big">🧵</div>
-      <h2>أهلًا بك في المشعان للأقمشة</h2>
-      <button class="big-btn primary xl" id="goCatalog">تصفّح الأقمشة</button>
-      <div class="entryrow">
-        <button class="mini-btn" id="goTrack">تتبع طلبك</button>
-        <a class="mini-btn" href="admin.html">دخول المدير</a>
+    <div class="sec-head">
+      <h2>ليه نسيج؟</h2>
+      <p>لأن القماش الحلو نص الشغل، والنص التاني تفصيل مظبوط.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <span class="svc-ico">🧵</span>
+        <h3>أقمشة مختارة</h3>
+        <p>خامات صيفية وشتوية، سادة ومطبوعة، بأسعار واضحة بالمتر أو بالقطعة.</p>
+      </article>
+      <article class="svc">
+        <span class="svc-ico">✂️</span>
+        <h3>تفصيل على المقاس</h3>
+        <p>بنأخذ مقاساتك في المحل وننفّذ الموديل اللي تختاره، من أول البروفة للتسليم.</p>
+      </article>
+      <article class="svc">
+        <span class="svc-ico">📦</span>
+        <h3>حجز وتتبّع</h3>
+        <p>احجز قماشك أونلاين، ارفع إيصال التحويل، وتابع حالة طلبك برقم التتبع.</p>
+      </article>
+    </div>
+
+    <div class="sec-head sec-head-2">
+      <h2>كيف تطلب؟</h2>
+      <p>أربع خطوات من أول اختيار القماش لاستلام الطلب.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="st-n">١</span><b>اختار القماش</b><small>اتصفح الكتالوج وفلتر بالنوع أو السعر.</small></li>
+      <li><span class="st-n">٢</span><b>احجز أو اطلب تفصيل</b><small>حدد الأمتار ويوم الاستلام.</small></li>
+      <li><span class="st-n">٣</span><b>حوّل وارفع الإيصال</b><small>تحويل بنكي، والإيصال مع الطلب.</small></li>
+      <li><span class="st-n">٤</span><b>استلم من المحل</b><small>تفصيل؟ بناخد المقاسات أول زيارة.</small></li>
+    </ol>
+
+    <div class="band">
+      <div class="band-txt">
+        <h3>جاهز تختار قماشك؟</h3>
+        <p>الكتالوج بيتحدّث أول بأول بأسعار اليوم والمتاح من كل نوع.</p>
       </div>
+      <button class="btn-primary tabt" type="button" data-view="catalog">افتح الكتالوج</button>
     </div>
-    <div class="social-row">
-      <a class="soc-btn" href="https://www.tiktok.com/@centeralmshan0" target="_blank" rel="noopener">🎵 تيك توك</a>
-      <a class="soc-btn" href="https://snapchat.com/t/QlDN5zgK" target="_blank" rel="noopener">👻 سناب شات</a>
-      <a class="soc-btn" href="tel:+966505156606">📞 للاستفسار: 0505156606</a>
-    </div>
-    <footer class="foot">المشعان للأقمشة © ٢٠٢٦</footer>
   </section>
 
+  <!-- ======= الكتالوج ======= -->
   <section id="view-catalog" class="view" hidden>
+    <div class="sec-head sec-head-tight">
+      <h2>الأقمشة</h2>
+      <p>اختار من الكتالوج، والسعر بيتحدّث من المحل.</p>
+    </div>
     <div class="search-row">
       <input type="search" id="searchBox" placeholder="ابحث باسم القماش أو نوعه...">
     </div>
@@ -61,24 +148,57 @@
     <div id="fabricList" class="fabric-list"></div>
   </section>
 
+  <!-- ======= الطلبات ======= -->
   <section id="view-track" class="view" hidden>
+    <div class="sec-head sec-head-tight">
+      <h2>طلباتي</h2>
+      <p>شوف حالة طلبك برقم الجوال والـ PIN اللي دخلته وقت الحجز.</p>
+    </div>
     <div class="card track-card">
-      <h2>تتبع حالة طلبك</h2>
-      <p class="muted">ادخل رقم جوالك اللي طلبت بيه وشوف حالة طلباتك.</p>
       <label class="field"><span>رقم الجوال</span><input type="tel" id="trackPhone" placeholder="05xxxxxxxx" inputmode="tel"></label>
       <label class="field"><span>الرقم السري (PIN)</span><input type="password" id="trackPin" placeholder="4 أرقام" inputmode="numeric" maxlength="8"></label>
       <button class="big-btn primary" id="trackBtn">عرض طلباتي</button>
-      <p class="muted small">أول مرة تتتبع فيها؟ اختار أي PIN وسيتسجل لطلباتك القادمة — أو استخدم رقم التتبع اللي وصلك مع الطلب.</p>
+      <p class="muted small">أول مرة تتتبع فيها؟ اختار أي PIN وهيتسجل لطلباتك الجاية — أو استخدم رقم التتبع اللي وصلك مع الطلب.</p>
     </div>
     <div id="myOrders"></div>
   </section>
 
 </main>
 
+<!-- ======= تواصل ======= -->
+<section id="contact">
+  <div class="ct-grid">
+    <div class="ct-copy">
+      <p class="kicker kicker-gold">تواصل</p>
+      <h2>عندك سؤال عن قماش أو موديل؟</h2>
+      <p class="ct-lede">كلّمنا على واتساب ونرد عليك بأسعار اليوم والمتاح، أو اسأل عن التفصيل والمقاسات.</p>
+      <a class="btn-wa" id="ctWa" href="https://wa.me/966509384995" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.6.12.17 1.77 2.83 4.3 3.86.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.19.21-.58.21-1.08.14-1.19-.06-.11-.23-.18-.48-.3"/></svg>
+        كلّمنا على واتساب
+      </a>
+    </div>
+    <ul class="ct-list">
+      <li><span>تليفون</span><a href="tel:+966505156606" dir="ltr">0505156606</a></li>
+      <li><span>تيك توك</span><a href="https://www.tiktok.com/@centeralmshan0" target="_blank" rel="noopener">@centeralmshan0</a></li>
+      <li><span>سناب شات</span><a href="https://snapchat.com/t/QlDN5zgK" target="_blank" rel="noopener">نسيج على سناب</a></li>
+      <li><span>المتجر</span><a href="admin.html">لوحة المحل</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="img/icon-192.png" alt="" class="foot-ico">
+  <div class="foot-txt">
+    <b>نسيج</b>
+    <small>NASEJ — أقمشة وتفصيل على المقاس</small>
+  </div>
+  <p class="foot-c">© ٢٠٢٦ نسيج. كل الحقوق محفوظة.</p>
+</footer>
+
 <!-- نافذة قماش -->
 <div id="fabricModal" class="overlay" hidden>
   <div class="sheet">
-    <button class="close-x" id="closeFabric">✕</button>
+    <button class="close-x" id="closeFabric" type="button" aria-label="إغلاق">✕</button>
     <div id="fabricDetail"></div>
   </div>
 </div>
@@ -86,7 +206,7 @@
 <!-- نافذة طلب -->
 <div id="orderModal" class="overlay" hidden>
   <div class="sheet">
-    <button class="close-x" id="closeOrder">✕</button>
+    <button class="close-x" id="closeOrder" type="button" aria-label="إغلاق">✕</button>
     <h2 id="orderTitle">طلب قماش / تفصيل</h2>
     <div id="orderFabricName" class="muted"></div>
     <label class="field"><span>الاسم</span><input type="text" id="oName" placeholder="اسمك الكريم"></label>
@@ -94,14 +214,14 @@
     <label class="field"><span>نوع الطلب</span>
       <select id="oType"><option>حجز قماش</option><option>تفصيل</option></select>
     </label>
-    <div id="tailorNote" class="visit-note" hidden>✂️ طلب التفصيل يتطلب حضورك للمحل لأخذ المقاسات وتفاصيل الموديل — وده لضمان دقة الموديل.<br>يتم التوجه للمصمم الموجود بالصالة بعد أخذ القماش، وهذا المبلغ يشمل فقط قيمة القماش.</div>
+    <div id="tailorNote" class="visit-note" hidden>✂️ طلب التفصيل بيتطلب حضورك للمحل لأخذ المقاسات وتفاصيل الموديل — عشان نضمن دقة الموديل.<br>بعد أخذ القماش بتتوجه للمصمم الموجود بالصالة، والمبلغ ده قيمة القماش بس.</div>
     <label class="field"><span id="oQtyLbl">عدد الأمتار</span><input type="number" id="oMeters" min="0" step="0.5" placeholder="مثال: 3"></label>
     <label class="field"><span>يوم الاستلام</span><input type="date" id="oDate"></label>
     <div class="pay-box">
       <div class="pay-title">💳 الدفع تحويل بنكي</div>
       <p class="muted small">حوّل على حساب المحل وارفق صورة التحويل مع الطلب.</p>
       <input type="file" id="oReceipt" accept="image/*">
-      <div id="receiptPreview" style="margin-top:8px"></div>
+      <div id="receiptPreview" class="receipt-prev"></div>
     </div>
     <label class="field"><span>ملاحظات التفصيل (مقاسات، موديل...)</span><textarea id="oNotes" rows="3" placeholder="اكتب أي تفاصيل تهم الخياط"></textarea></label>
     <button class="big-btn primary" id="sendOrder">إرسال الطلب</button>
@@ -115,7 +235,7 @@
     <h2>وصل طلبك!</h2>
     <p>رقم التتبع بتاعك:</p>
     <div class="track-num" id="trackNum"></div>
-    <p class="muted small">احتفظ بيه — هتقدر تتابع حالة الطلب من تبويب «تتبع طلبك».</p>
+    <p class="muted small">احتفظ بيه — هتقدر تتابع حالة الطلب من تبويب «الطلبات».</p>
     <a class="big-btn wa" id="waSend" href="#" target="_blank" rel="noopener">📲 إرسال تفاصيل الطلب واتساب</a>
     <button class="big-btn primary" id="doneOk">تمام</button>
   </div>
@@ -123,7 +243,8 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="fb.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="fb.js?v=11"></script>
+<script src="app.js?v=11"></script>
+<script src="wa.js?v=1" defer></script>
 </body>
 </html>
