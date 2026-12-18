@@ -25,3 +25,9 @@
   border-radius:12px;font-weight:700;border:1px solid var(--line);font-family:inherit;font-size:.95rem;cursor:pointer;
 }
 .big-btn.xl{font-size:1.1rem;padding:16px}
+
+/* ===== 18 ديسمبر: مفيش عنصر أعرض من الشاشة ===== */
+html,body{max-width:100%;overflow-x:hidden}
+html body > main,html body > #app,html body > #main,html body > .app,html body > .wrap,html body > .page{
+  width:100%!important;box-sizing:border-box}
+html body img,html body video,html body iframe,html body canvas,html body svg{max-width:100%}
